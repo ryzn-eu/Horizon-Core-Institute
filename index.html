@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Core Institute | ITS Tech Academy - Portale Istituzionale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Titillium Web"', 'sans-serif'] },
+                    colors: {
+                        istituzione: {
+                            blue: '#0066CC',
+                            darkblue: '#004080',
+                            lightblue: '#E5F0FA',
+                            gray: '#F3F6F8',
+                            text: '#1A1A1A',
+                            border: '#E5E7EB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #ffffff; color: #1A1A1A; line-height: 1.6; }
+        .focus-ring:focus { outline: 2px solid #FF9900; outline-offset: 2px; }
+        .card-agid { border: 1px solid #E5E7EB; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: box-shadow 0.2s, transform 0.2s; background: white; }
+        .card-agid:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: translateY(-2px); }
+        .accordion-header { cursor: pointer; transition: background-color 0.2s; }
+        .accordion-header:hover { background-color: #F3F6F8; }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body x-data="{ tabAttiva: 'istituto', menuMobile: false, loginModale: false }" class="antialiased">
+
+    <div class="bg-istituzione-gray border-b border-istituzione-border text-sm py-2 px-4 hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-gray-700">
+            <div class="flex items-center gap-4 font-semibold">
+                <span>Fondazione ITS Horizon Global</span>
+                <a href="#" class="hover:text-istituzione-blue hover:underline">PEC: protocollo@pec.horizoncore.it</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:underline">Accessibilità</a>
+                <a href="#" class="hover:underline">Amministrazione Trasparente</a>
+                <div class="border-l border-gray-300 pl-4">
+                    <button class="flex items-center gap-2 text-istituzione-blue font-bold hover:underline focus-ring" @click="loginModale = true">
+                        <i class="fas fa-user"></i> Area Riservata
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-white border-b shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-istituzione-blue text-white flex items-center justify-center font-bold text-xl rounded-sm">HCI</div>
+                <div>
+                    <h1 class="text-2xl font-bold text-istituzione-blue leading-none m-0">Horizon Core Institute</h1>
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mt-1">Istituto Tecnico Superiore - Tech Academy</p>
+                </div>
+            </div>
+
+            <nav class="hidden lg:flex items-center gap-6 font-semibold text-istituzione-text">
+                <a href="#istituto" class="hover:text-istituzione-blue pb-1 border-b-2 border-transparent hover:border-istituzione-blue transition">L'Istituto</a>
+                <a href="#dipartimenti" class="hover:text-istituzione-blue pb-1 border-b-2 border-transparent hover:border-istituzione-blue transition">Offerta Formativa</a>
+                <a href="#lavoro" class="hover:text-istituzione-blue pb-1 border-b-2 border-transparent hover:border-istituzione-blue transition">Orientamento e Lavoro</a>
+                <a href="#mobilita" class="hover:text-istituzione-blue pb-1 border-b-2 border-transparent hover:border-istituzione-blue transition">Mobilità UE</a>
+            </nav>
+
+            <button class="hidden lg:block bg-istituzione-blue text-white px-6 py-2.5 font-bold rounded-sm hover:bg-istituzione-darkblue transition focus-ring">
+                <i class="fas fa-edit mr-2"></i> Candidature
+            </button>
+        </div>
+    </header>
+
+    <section class="bg-istituzione-blue text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Cosa stai cercando?</h2>
+            <p class="text-lg md:text-xl mb-8 font-light">Cerca corsi, dipartimenti, circolari formative e servizi per studenti e docenti.</p>
+            
+            <div class="relative max-w-3xl mx-auto flex shadow-lg">
+                <input type="text" class="w-full text-istituzione-text p-4 text-lg rounded-l-sm focus:outline-none focus:ring-2 focus:ring-yellow-500" placeholder="Es: Apprendistato, Bando ammissione, Cybersecurity...">
+                <button class="bg-istituzione-darkblue px-8 py-4 text-xl rounded-r-sm hover:bg-gray-800 transition focus-ring">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold">
+                <span class="text-istituzione-lightblue">Argomenti frequenti:</span>
+                <a href="#lavoro" class="bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full transition">Contratto Apprendistato</a>
+                <a href="#dipartimenti" class="bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full transition">Ingegneria Software</a>
+                <a href="#mobilita" class="bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full transition">Bando Romania 2026</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <section id="istituto" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8 border-b-2 border-istituzione-blue pb-2">
+                <i class="fas fa-landmark text-2xl text-istituzione-blue"></i>
+                <h2 class="text-3xl font-bold text-istituzione-blue">L'Istituto e l'Ordinamento Tecnico Superiore</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 space-y-4 text-lg text-gray-800 text-justify">
+                    <p>L'<strong>Horizon Core Institute</strong> è un Istituto Tecnico Superiore (ITS) legalmente riconosciuto, che opera al livello 5 del Quadro Europeo delle Qualifiche (EQF). La sua missione fondamentale è colmare il divario strutturale tra la formazione teorica scolastica e le competenze ingegneristiche e operative richieste dal gruppo <strong>Horizon Global</strong>.</p>
+                    <p>Fondato a San Gervasio Bresciano (BS), l'Istituto si discosta dalle logiche accademiche tradizionali. L'ordinamento didattico è strutturato secondo la metodologia della <em>"Operational Readiness"</em>: l'insegnamento teorico è ridotto al minimo indispensabile, favorendo invece l'addestramento pratico continuo. Oltre il 70% del monte ore curriculare si svolge all'interno di laboratori tecnologici attrezzati con server farm proprietarie, sistemi di orchestrazione cloud e piattaforme di sviluppo identiche a quelle utilizzate negli ambienti di produzione aziendale.</p>
+                    <p>La visione strategica dell'Ente è chiara: non formiamo studenti per il mercato del lavoro generico, ma addestriamo futuri dipendenti per le nostre specifiche infrastrutture. I valori istituzionali si fondano sul rigore metodologico, sulla conformità alle normative sulla sicurezza delle informazioni (ISO/IEC 27001) e sul principio del merito tecnico-operativo.</p>
+                </div>
+                <div class="bg-istituzione-gray p-6 rounded-sm border border-istituzione-border">
+                    <h3 class="font-bold text-xl text-istituzione-darkblue mb-4">Dati Istituzionali</h3>
+                    <ul class="space-y-4 text-sm text-gray-700">
+                        <li class="flex gap-3"><i class="fas fa-map-marker-alt text-istituzione-blue mt-1"></i> <span><strong>Sede Legale e Operativa:</strong><br>Via delle Tecnologie, 12<br>25020 San Gervasio Bresciano (BS), Italia</span></li>
+                        <li class="flex gap-3"><i class="fas fa-bullseye text-istituzione-blue mt-1"></i> <span><strong>Obiettivo Occupazionale:</strong><br>Inserimento diretto nelle operations Horizon Global.</span></li>
+                        <li class="flex gap-3"><i class="fas fa-certificate text-istituzione-blue mt-1"></i> <span><strong>Certificazione Rilasciata:</strong><br>Diploma di Tecnico Superiore V livello EQF.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="lavoro" class="scroll-mt-24 bg-istituzione-lightblue p-8 rounded-sm border border-blue-200">
+            <div class="flex items-center gap-3 mb-6">
+                <i class="fas fa-briefcase text-2xl text-istituzione-darkblue"></i>
+                <h2 class="text-3xl font-bold text-istituzione-darkblue">Disposizioni su Inserimento Professionale e Contrattualistica</h2>
+            </div>
+            
+            <p class="mb-8 text-lg text-gray-800">Le politiche attive del lavoro dell'Horizon Core Institute prevedono un protocollo di assunzione rigorosamente normato, differenziato esclusivamente in base al requisito anagrafico del candidato all'atto dell'immatricolazione.</p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-sm shadow-sm border border-gray-200">
+                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-xl font-bold text-gray-600 mb-4">16-17</div>
+                    <h3 class="text-2xl font-bold text-istituzione-blue mb-4">Talenti Minorenni (16-17 Anni)</h3>
+                    <p class="text-gray-700 mb-4 font-semibold text-sm uppercase tracking-wide border-b pb-2">Fase di Orientamento e Preparazione</p>
+                    <div class="space-y-4 text-gray-800 text-justify">
+                        <p>In conformità con la normativa sulla tutela del lavoro minorile, i candidati di età compresa tra i 16 e i 17 anni partecipano al programma formativo con status esclusivo di "Allievo". È fatto divieto di adibire il minore a turnazioni notturne o al controllo diretto di sistemi critici in produzione.</p>
+                        <div class="bg-gray-50 border-l-4 border-istituzione-blue p-4 mt-4">
+                            <h4 class="font-bold text-istituzione-text mb-2">Tirocinio Extracurricolare Formativo</h4>
+                            <p class="text-sm">Al termine del ciclo di studi di base, l'inserimento avviene mediante l'attivazione di un Tirocinio Extracurricolare, disciplinato dalle vigenti direttive regionali in materia. Il tirocinio prevede:<br>
+                            - L'erogazione di un'indennità di partecipazione forfettaria.<br>
+                            - L'affiancamento obbligatorio (shadowing) a un Tutor Aziendale designato.<br>
+                            - La finalità esclusiva di orientamento, propedeutica alla valutazione per l'assunzione al compimento della maggiore età.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-sm shadow-sm border border-gray-200">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-xl font-bold text-green-700 mb-4">18+</div>
+                    <h3 class="text-2xl font-bold text-istituzione-blue mb-4">Profili Maggiorenni e Cittadini UE</h3>
+                    <p class="text-gray-700 mb-4 font-semibold text-sm uppercase tracking-wide border-b pb-2">Fase di Inserimento Diretto e Stabilizzazione</p>
+                    <div class="space-y-4 text-gray-800 text-justify">
+                        <p>I candidati che hanno conseguito la maggiore età sono dotati di piena capacità giuridica per la stipula di contratti di lavoro subordinato. Per tali profili, l'Istituto agisce come organo di reclutamento diretto per conto della capogruppo Horizon Global, escludendo l'uso di stage non retribuiti.</p>
+                        <div class="bg-green-50 border-l-4 border-green-600 p-4 mt-4">
+                            <h4 class="font-bold text-istituzione-text mb-2">Apprendistato Professionalizzante (D.Lgs. 81/2015)</h4>
+                            <p class="text-sm">La modalità contrattuale d'elezione è l'Apprendistato Professionalizzante. Il candidato diviene formalmente un dipendente aziendale dal primo giorno. Il contratto prevede:<br>
+                            - Piena subordinazione e retribuzione crescente secondo il CCNL di categoria.<br>
+                            - Obbligo per l'azienda di erogare internamente la formazione tecnico-professionale per un monte ore definito.<br>
+                            - <strong>Finalità di stabilizzazione:</strong> al termine del periodo formativo, salvo giustificato motivo oggettivo, il contratto si trasforma automaticamente a tempo indeterminato.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mobilita" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8 border-b-2 border-istituzione-blue pb-2">
+                <i class="fas fa-globe-europe text-2xl text-istituzione-blue"></i>
+                <h2 class="text-3xl font-bold text-istituzione-blue">Programma di Mobilità UE: Focus Romania</h2>
+            </div>
+
+            <div class="grid md:grid-cols-5 gap-8">
+                <div class="md:col-span-2">
+                    <div class="bg-istituzione-darkblue text-white p-8 h-full rounded-sm">
+                        <h3 class="text-2xl font-bold mb-4">Libera Circolazione dei Lavoratori</h3>
+                        <p class="mb-6 font-light">In piena attuazione dell'<strong>Articolo 45 del Trattato sul Funzionamento dell'Unione Europea (TFUE)</strong>, l'Istituto non applica alcuna discriminazione fondata sulla nazionalità in materia di impiego, retribuzione o condizioni di lavoro.</p>
+                        <p class="mb-6 font-light">Il progetto istituzionale "Tech-Bridge" è specificamente disegnato per attrarre talenti tecnologici residenti in <strong>Romania</strong>, offrendo un percorso protetto e guidato verso l'inquadramento tecnico in Italia.</p>
+                        <button class="bg-white text-istituzione-darkblue font-bold px-6 py-3 w-full hover:bg-gray-100 transition focus-ring">
+                            Consulta il Bando Integrale (PDF)
+                        </button>
+                    </div>
+                </div>
+                <div class="md:col-span-3 space-y-6">
+                    <h3 class="text-xl font-bold text-istituzione-text border-b pb-2">Protocollo di Accoglienza e Supporto "Tech-Bridge"</h3>
+                    
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-istituzione-lightblue text-istituzione-blue rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+                        <div>
+                            <h4 class="font-bold text-lg text-istituzione-text">Sede di Destinazione ed Eventi Logistici</h4>
+                            <p class="text-gray-700 text-sm mt-1 text-justify">Il percorso formativo e il successivo inserimento lavorativo prevedono il trasferimento stabile presso l'hub tecnologico di <strong>San Gervasio Bresciano (Provincia di Brescia, Lombardia)</strong>. L'istituto interviene attivamente agevolando la ricerca di convenzioni per l'alloggio (foresterie o appartamenti) durante i primi 6 mesi di insediamento.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-istituzione-lightblue text-istituzione-blue rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+                        <div>
+                            <h4 class="font-bold text-lg text-istituzione-text">Integrazione Amministrativa e Anagrafica</h4>
+                            <p class="text-gray-700 text-sm mt-1 text-justify">L'Ufficio Relazioni Internazionali dell'Ente fornisce delega e assistenza diretta per il disbrigo delle pratiche burocratiche italiane. Nello specifico: richiesta formale del Codice Fiscale presso l'Agenzia delle Entrate, apertura di conto corrente bancario e procedure per l'iscrizione anagrafica (Residenza) presso il Comune ospitante.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-istituzione-lightblue text-istituzione-blue rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+                        <div>
+                            <h4 class="font-bold text-lg text-istituzione-text">Allineamento Linguistico-Tecnico</h4>
+                            <p class="text-gray-700 text-sm mt-1 text-justify">Non viene richiesto il possesso di certificazioni linguistiche avanzate (es. C1) nella fase selettiva. L'Istituto organizza corsi intensivi di lingua italiana, orientati quasi esclusivamente all'acquisizione del lessico tecnico, informatico e aziendale, indispensabile per l'operatività nei dipartimenti.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dipartimenti" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8 border-b-2 border-istituzione-blue pb-2">
+                <i class="fas fa-layer-group text-2xl text-istituzione-blue"></i>
+                <h2 class="text-3xl font-bold text-istituzione-blue">Offerta Formativa: I 9 Dipartimenti Accademici</h2>
+            </div>
+            
+            <p class="mb-8 text-lg text-gray-800">Ciascun dipartimento eroga corsi di specializzazione strutturati in moduli di base (Foundation) per l'allineamento delle competenze, seguiti da laboratori avanzati (Advanced Ops) su software proprietari. Clicca sui dipartimenti per visualizzare l'ordinamento completo, gli obiettivi formativi, le competenze in uscita e i relativi sbocchi professionali aziendali.</p>
+
+            <div class="space-y-4" x-data="{ aperto: null }">
+                
+                <template x-for="(dept, index) in [
+                    {
+                        nome: 'Dipartimento Sistemi Digitali', icon: 'fa-server',
+                        desc: 'Il dipartimento forma i sistemisti responsabili dell\'infrastruttura fisica e logica dei data center aziendali. Si focalizza sull\'architettura dei sistemi operativi enterprise e sull\'hardware provisioning ad alta affidabilità.',
+                        moduli: ['Architettura OS (Linux/Windows Server) - 120h', 'Provisioning Hardware e Storage Area Networks (SAN) - 80h', 'Procedure di Disaster Recovery e Backup - 60h'],
+                        skills: ['Gestione Server Enterprise', 'Virtualizzazione VMware/Hyper-V', 'Manutenzione Hardware DC'],
+                        jobs: ['System Administrator L2/L3', 'Datacenter Hardware Technician']
+                    },
+                    {
+                        nome: 'Dipartimento Gestione Piattaforme', icon: 'fa-cloud',
+                        desc: 'Centro di eccellenza per le tecnologie Cloud Native. Gli allievi apprendono l\'astrazione dell\'infrastruttura, la containerizzazione e l\'orchestrazione dei carichi di lavoro su scala globale.',
+                        moduli: ['Containerizzazione con Docker & Podman - 100h', 'Orchestrazione distribuita con Kubernetes - 150h', 'Infrastructure as Code (Terraform/Ansible) - 90h'],
+                        skills: ['Gestione Cluster Kubernetes', 'Automazione IaC', 'Cloud Resource Optimization'],
+                        jobs: ['Platform Engineer', 'Cloud Infrastructure Operator']
+                    },
+                    {
+                        nome: 'Dipartimento Customer Operations', icon: 'fa-headset',
+                        desc: 'Formazione specialistica per il supporto tecnico avanzato. Il percorso è allineato agli standard internazionali per l\'IT Service Management e la gestione degli incidenti critici.',
+                        moduli: ['Framework ITIL v4 Foundation & Service Desk - 50h', 'Utilizzo avanzato CRM (Dynamics/Salesforce) - 80h', 'Metodologie di Troubleshooting Sistemi L3 - 120h'],
+                        skills: ['IT Service Management', 'Risoluzione Incidenti Complessi', 'Comunicazione B2B Tecnica'],
+                        jobs: ['Technical Support Engineer L2/L3', 'Customer Success Technical Manager']
+                    },
+                    {
+                        nome: 'Dipartimento Amministrazione Digitale', icon: 'fa-file-invoice',
+                        desc: 'Specializzazione nella dematerializzazione dei processi e nell\'uso intensivo di grandi sistemi ERP. Il focus è sulla corretta gestione dei flussi contabili, HR e sulla rigorosa compliance aziendale.',
+                        moduli: ['Gestione Flussi ERP (SAP FI/CO/HR) - 140h', 'Data Governance e Archiviazione Sostitutiva - 70h', 'Compliance Normativa e Privacy (GDPR) - 40h'],
+                        skills: ['Configurazione ERP', 'Governance dei Dati', 'Auditing di Processo'],
+                        jobs: ['Digital Process Administrator', 'SAP/ERP Functional Analyst']
+                    },
+                    {
+                        nome: 'Dipartimento Marketing e Comunicazione', icon: 'fa-chart-pie',
+                        desc: 'Integrazione tra marketing e analisi dati. Il dipartimento insegna a guidare le strategie commerciali B2B nel settore tecnologico interpretando i big data e gestendo la comunicazione corporate.',
+                        moduli: ['Data Analytics & Business Intelligence per il Marketing - 110h', 'Technical & Corporate Copywriting - 60h', 'Strategie Digitali, SEO Enterprise e Advertising - 90h'],
+                        skills: ['Analisi Dati di Mercato', 'Comunicazione di Crisi', 'Posizionamento B2B Tech'],
+                        jobs: ['Data Marketing Analyst', 'Corporate Communication Specialist']
+                    },
+                    {
+                        nome: 'Dipartimento Produzione Musicale', icon: 'fa-sliders-h',
+                        desc: 'Ingegneria dell\'audio applicata ai sistemi informatici. Formazione su acustica degli ambienti, sound design per le interfacce aziendali e protocolli per la trasmissione audio su reti IP.',
+                        moduli: ['Ingegneria dell\'Audio Digitale (DAW e Mastering) - 100h', 'Fisica Acustica e Trattamento Ambienti - 50h', 'Protocolli di Media Streaming e Audio over IP (AoIP) - 80h'],
+                        skills: ['Sound Design Digitale', 'Ingegneria Acustica', 'Gestione Reti AoIP'],
+                        jobs: ['Audio Systems Engineer', 'Corporate Sound Designer']
+                    },
+                    {
+                        nome: 'Dipartimento Ingegneria Software', icon: 'fa-code',
+                        desc: 'Il cuore dello sviluppo prodotto. Insegnamento intensivo della programmazione ad oggetti, architettura a microservizi e adozione rigorosa delle metodologie Agile e delle pipeline DevOps.',
+                        moduli: ['Programmazione Orientata agli Oggetti (Java, C++, Python) - 160h', 'Progettazione Architetture a Microservizi e API - 100h', 'Pratiche DevOps, GitFlow e automazione CI/CD - 80h'],
+                        skills: ['Sviluppo Backend Complesso', 'Design di Microservizi', 'Automazione Pipeline CI/CD'],
+                        jobs: ['Backend Software Engineer', 'DevOps Engineer Junior']
+                    },
+                    {
+                        nome: 'Dipartimento Infrastrutture IT', icon: 'fa-network-wired',
+                        desc: 'Progettazione e conduzione delle reti telematiche. Dallo switching aziendale al routing su scala geografica, includendo il monitoraggio continuo del traffico nei Network Operations Center.',
+                        moduli: ['Routing & Switching Enterprise (Protocolli Cisco/Juniper) - 150h', 'Architetture di Rete LAN/WAN e Topologie - 70h', 'Protocolli BGP/OSPF e Monitoraggio NOC 24/7 - 90h'],
+                        skills: ['Progettazione Reti', 'Configurazione Apparati', 'Analisi Traffico di Rete'],
+                        jobs: ['Network Engineer', 'Architetto Infrastrutture IT']
+                    },
+                    {
+                        nome: 'Dipartimento Cybersecurity', icon: 'fa-shield-alt',
+                        desc: 'La prima linea di difesa delle infrastrutture aziendali. Formazione altamente tecnica su attacco e difesa: dai penetration test alla gestione degli incidenti all\'interno del Security Operations Center.',
+                        moduli: ['Analisi delle Vulnerabilità, Ethical Hacking e Red Teaming - 140h', 'Gestione Piattaforme SIEM e Operatività SOC (Blue Teaming) - 110h', 'Digital Forensics e Incident Response (IR) - 90h'],
+                        skills: ['Penetration Testing', 'Analisi Log SIEM', 'Risposta agli Incidenti (Malware)'],
+                        jobs: ['Cyber Security Analyst (SOC)', 'Information Security Engineer']
+                    }
+                ]">
+                    
+                    <div class="card-agid rounded-sm">
+                        <button @click="aperto === index ? aperto = null : aperto = index" class="accordion-header w-full text-left p-5 flex justify-between items-center focus-ring">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-istituzione-lightblue text-istituzione-blue rounded-full flex items-center justify-center">
+                                    <i :class="'fas ' + dept.icon"></i>
+                                </div>
+                                <h3 class="font-bold text-xl text-istituzione-text" x-text="dept.nome"></h3>
+                            </div>
+                            <i class="fas" :class="aperto === index ? 'fa-chevron-up text-istituzione-blue' : 'fa-chevron-down text-gray-400'"></i>
+                        </button>
+                        
+                        <div x-show="aperto === index" x-collapse class="border-t border-gray-200">
+                            <div class="p-6 bg-gray-50 text-gray-800">
+                                <p class="mb-6 text-lg" x-text="dept.desc"></p>
+                                
+                                <div class="grid md:grid-cols-2 gap-8 mb-6">
+                                    <div>
+                                        <h4 class="font-bold text-istituzione-darkblue uppercase tracking-wide text-sm mb-3 border-b border-gray-300 pb-1">Programma Didattico (Foundation & Advanced)</h4>
+                                        <ul class="space-y-2">
+                                            <template x-for="modulo in dept.moduli">
+                                                <li class="flex items-start gap-2 text-sm">
+                                                    <i class="fas fa-check text-green-600 mt-1"></i>
+                                                    <span x-text="modulo"></span>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-istituzione-darkblue uppercase tracking-wide text-sm mb-3 border-b border-gray-300 pb-1">Competenze Acquisite (Hard Skills)</h4>
+                                        <div class="flex flex-wrap gap-2 mb-6">
+                                            <template x-for="skill in dept.skills">
+                                                <span class="bg-white border border-gray-300 text-gray-700 text-xs px-3 py-1 font-semibold rounded-sm" x-text="skill"></span>
+                                            </template>
+                                        </div>
+
+                                        <h4 class="font-bold text-istituzione-darkblue uppercase tracking-wide text-sm mb-3 border-b border-gray-300 pb-1">Sbocchi Professionali in Azienda</h4>
+                                        <ul class="space-y-2">
+                                            <template x-for="job in dept.jobs">
+                                                <li class="flex items-center gap-2 text-sm font-semibold text-istituzione-blue">
+                                                    <i class="fas fa-arrow-right"></i>
+                                                    <span x-text="job"></span>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-4 border border-gray-200 flex justify-between items-center rounded-sm">
+                                    <div>
+                                        <span class="block font-bold text-sm">Modalità di Valutazione</span>
+                                        <span class="text-xs text-gray-600">Esame pratico in laboratorio / Risoluzione "Incident" aziendale.</span>
+                                    </div>
+                                    <button class="bg-white border-2 border-istituzione-blue text-istituzione-blue font-bold px-4 py-2 hover:bg-istituzione-lightblue transition focus-ring text-sm rounded-sm">
+                                        Genera Bando Ammissione
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+            </div>
+        </section>
+
+        <section class="bg-gray-800 text-white rounded-sm overflow-hidden shadow-lg mt-16">
+            <div class="grid md:grid-cols-2">
+                <div class="p-10 flex flex-col justify-center">
+                    <h2 class="text-3xl font-bold mb-4">Area Riservata e Fascicolo Elettronico</h2>
+                    <p class="text-gray-300 mb-8">L'accesso ai sistemi gestionali dell'ITS Horizon è strettamente riservato agli iscritti, al corpo docente e al personale amministrativo. Dal portale è possibile gestire la propria carriera accademica, accedere ai laboratori virtuali (VDI) e scaricare i certificati con timbro digitale.</p>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-center gap-3"><i class="fas fa-laptop-code text-yellow-400"></i> Portale Studente (Voti, Esami, Materiale Didattico)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-chalkboard-teacher text-yellow-400"></i> Gestione Docenti (Verbali, Presenze, Caricamento Slide)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-server text-yellow-400"></i> Cruscotto Amministrativo (Gestione Bandi e Istanze)</li>
+                    </ul>
+                    <button class="bg-yellow-500 text-gray-900 font-bold px-8 py-4 w-max hover:bg-yellow-400 transition rounded-sm focus-ring" @click="loginModale = true">
+                        Accedi ai Servizi Telematici <i class="fas fa-sign-in-alt ml-2"></i>
+                    </button>
+                </div>
+                <div class="bg-gray-900 p-10 flex flex-col justify-center border-l border-gray-700">
+                    <h3 class="text-xl font-bold mb-6 border-b border-gray-700 pb-3">Avvisi Recenti di Sistema</h3>
+                    <div class="space-y-4">
+                        <a href="#" class="block p-4 bg-gray-800 border border-gray-700 hover:border-gray-500 transition rounded-sm">
+                            <span class="text-xs font-bold text-blue-400 mb-1 block">07 Marzo 2026 - Segreteria Didattica</span>
+                            <h4 class="font-bold text-white leading-tight">Apertura Istanze per Appello di Ingegneria Software</h4>
+                        </a>
+                        <a href="#" class="block p-4 bg-gray-800 border border-gray-700 hover:border-gray-500 transition rounded-sm">
+                            <span class="text-xs font-bold text-yellow-400 mb-1 block">02 Marzo 2026 - Amministrazione</span>
+                            <h4 class="font-bold text-white leading-tight">Pubblicazione Graduatoria Bando Mobilità Romania 2026</h4>
+                        </a>
+                        <a href="#" class="block p-4 bg-gray-800 border border-gray-700 hover:border-gray-500 transition rounded-sm">
+                            <span class="text-xs font-bold text-red-400 mb-1 block">28 Febbraio 2026 - Dipartimento IT</span>
+                            <h4 class="font-bold text-white leading-tight">Manutenzione programmata Server Farm Didattica</h4>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#F3F6F8] border-t border-gray-300 pt-12 pb-6 mt-16 text-sm text-gray-700">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8 mb-8 border-b border-gray-300 pb-8">
+            <div>
+                <h4 class="font-bold text-lg text-istituzione-text mb-4">L'Istituto</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">Chi siamo</a></li>
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">L'offerta formativa</a></li>
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">Organigramma</a></li>
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">Dati e bilanci</a></li>
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">Amministrazione Trasparente</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg text-istituzione-text mb-4">Bandi e Istanze</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">Bandi di ammissione attivi</a></li>
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">Graduatorie</a></li>
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">Modulistica PDF</a></li>
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">Regolamento Apprendistato</a></li>
+                    <li><a href="#" class="hover:underline hover:text-istituzione-blue">Mobilità Estero (Progetto Romania)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg text-istituzione-text mb-4">Contatti</h4>
+                <p class="mb-2"><strong>Horizon Core Institute</strong><br>Sede: Via delle Tecnologie, 12<br>25020 San Gervasio Bresciano (BS)</p>
+                <p class="mb-2"><strong>Numero Verde:</strong> 800.123.456<br><span class="text-xs text-gray-500">Da lunedì a venerdì 8:00 - 20:00</span></p>
+                <p><strong>PEC:</strong> protocollo@pec.horizoncore.it</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg text-istituzione-text mb-4">Seguici su</h4>
+                <div class="flex gap-4 mb-6">
+                    <a href="#" class="w-10 h-10 bg-white border border-gray-300 rounded-full flex items-center justify-center text-gray-600 hover:bg-istituzione-blue hover:text-white transition shadow-sm"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white border border-gray-300 rounded-full flex items-center justify-center text-gray-600 hover:bg-istituzione-blue hover:text-white transition shadow-sm"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white border border-gray-300 rounded-full flex items-center justify-center text-gray-600 hover:bg-istituzione-blue hover:text-white transition shadow-sm"><i class="fab fa-youtube"></i></a>
+                </div>
+                <h4 class="font-bold text-lg text-istituzione-text mb-2">Iscriviti alla Newsletter</h4>
+                <div class="flex">
+                    <input type="email" placeholder="Il tuo indirizzo email" class="w-full border border-gray-300 p-2 focus:outline-none focus:border-istituzione-blue rounded-l-sm">
+                    <button class="bg-istituzione-blue text-white px-4 hover:bg-istituzione-darkblue rounded-r-sm"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+            <p>&copy; 2026 Horizon Core Institute. Tutti i diritti riservati. P.IVA 01234567890.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:underline">Dichiarazione di accessibilità</a>
+                <a href="#" class="hover:underline">Privacy Policy</a>
+                <a href="#" class="hover:underline">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <div x-show="loginModale" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900 bg-opacity-75" x-cloak>
+        <div class="bg-white max-w-md w-full rounded-sm shadow-2xl p-8 relative" @click.away="loginModale = false">
+            <button @click="loginModale = false" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800"><i class="fas fa-times text-xl"></i></button>
+            <h2 class="text-2xl font-bold text-istituzione-blue mb-2 text-center">Accedi all'Area Riservata</h2>
+            <p class="text-sm text-gray-600 mb-6 text-center">Inserisci le tue credenziali istituzionali Horizon Core per accedere al fascicolo elettronico.</p>
+            
+            <form @submit.prevent="alert('Accesso al sistema in corso...')" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Codice Utente / Matricola</label>
+                    <input type="text" required class="w-full border border-gray-300 p-3 rounded-sm focus:outline-none focus:border-istituzione-blue focus:ring-1 focus:ring-istituzione-blue">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">Password</label>
+                    <input type="password" required class="w-full border border-gray-300 p-3 rounded-sm focus:outline-none focus:border-istituzione-blue focus:ring-1 focus:ring-istituzione-blue">
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <label class="flex items-center gap-2"><input type="checkbox"> Ricordami</label>
+                    <a href="#" class="text-istituzione-blue hover:underline font-semibold">Credenziali smarrite?</a>
+                </div>
+                <button type="submit" class="w-full bg-istituzione-blue text-white font-bold text-lg py-3 mt-4 hover:bg-istituzione-darkblue transition rounded-sm focus-ring shadow-md">
+                    Entra nel Portale
+                </button>
+            </form>
+            <div class="mt-6 border-t border-gray-200 pt-4 text-center text-xs text-gray-500">
+                L'accesso è consentito esclusivamente al personale autorizzato e agli studenti regolarmente immatricolati.
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
