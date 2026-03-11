@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horizon Core Institute | Portale Istituzionale di Alta Formazione Tecnologica</title>
+    <title>Horizon Core Institute | Portale Istituzionale</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -16,15 +16,7 @@
                 extend: {
                     fontFamily: { sans: ['"Titillium Web"', 'sans-serif'] },
                     colors: {
-                        inps: {
-                            blue: '#0066CC',
-                            dark: '#004080',
-                            light: '#E5F0FA',
-                            gray: '#F3F6F8',
-                            text: '#1A1A1A',
-                            border: '#E5E7EB',
-                            accent: '#FF9900'
-                        }
+                        inps: { blue: '#0066CC', dark: '#004080', light: '#E5F0FA', gray: '#F3F6F8', text: '#1A1A1A', border: '#E5E7EB', accent: '#FF9900' }
                     }
                 }
             }
@@ -33,18 +25,14 @@
     
     <style>
         body { background-color: #ffffff; color: #1A1A1A; line-height: 1.6; }
-        .focus-ring:focus { outline: 3px solid #FF9900; outline-offset: 2px; }
         .inps-card { border: 1px solid #E5E7EB; border-bottom: 4px solid #0066CC; background: white; transition: all 0.2s ease-in-out; }
         .inps-card:hover { box-shadow: 0 8px 16px rgba(0,0,0,0.1); transform: translateY(-2px); }
         .hero-blue-box { background-color: #0066CC; color: white; padding: 40px 0; border-bottom: 8px solid #004080; }
-        .btn-inps { background-color: #0066CC; color: white; font-weight: 700; padding: 12px 24px; border-radius: 4px; border: 1px solid #004080; text-transform: uppercase; transition: 0.2s; }
+        .btn-inps { background-color: #0066CC; color: white; font-weight: 700; padding: 12px 24px; border-radius: 4px; border: 1px solid #004080; text-transform: uppercase; transition: 0.2s; cursor: pointer; }
         .btn-inps:hover { background-color: #004080; }
         .input-inps { width: 100%; border: 1px solid #9CA3AF; padding: 14px; border-radius: 4px; outline: none; color: #333; }
-        .nav-main-link { color: #1A1A1A; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; padding: 10px 0; border-bottom: 4px solid transparent; }
-        .nav-main-link:hover { color: #0066CC; border-bottom-color: #0066CC; }
-        .nav-main-link.active { color: #0066CC; border-bottom-color: #0066CC; }
         [x-cloak] { display: none !important; }
-        .legal-section h2 { color: #004080; font-weight: 800; font-size: 1.8rem; margin-bottom: 1.5rem; border-left: 6px solid #0066CC; padding-left: 15px; }
+        .legal-section h2 { color: #004080; font-weight: 800; font-size: 1.8rem; margin: 1.5rem 0; border-left: 6px solid #0066CC; padding-left: 15px; }
         .legal-section p { margin-bottom: 1.5rem; text-align: justify; font-size: 1.1rem; color: #4B5563; }
     </style>
 </head>
@@ -57,11 +45,9 @@
                 <span>Sede: San Gervasio Bresciano (BS)</span>
             </div>
             <div class="flex items-center gap-5">
-                <a href="#" class="hover:text-inps-blue">Mappa del sito</a>
-                <a href="#" class="hover:text-inps-blue">Contatti URP</a>
                 <template x-if="user">
                     <div class="flex items-center gap-3 border-l pl-4 border-gray-300">
-                        <span class="text-green-700"><i class="fas fa-user-check"></i> <span x-text="user.email"></span></span>
+                        <span class="text-green-700 font-black"><i class="fas fa-user-check"></i> <span x-text="user.email"></span></span>
                         <button @click="eseguiLogout()" class="text-red-600 hover:underline">Esci</button>
                     </div>
                 </template>
@@ -78,9 +64,12 @@
                     <p class="text-sm font-bold text-gray-500 uppercase tracking-widest mt-1">Istituto Tecnico Superiore - Portale Nazionale dei Servizi</p>
                 </div>
             </div>
-            <div class="hidden lg:flex items-center gap-3" x-show="!user">
-                <button @click="showAuth = true" class="flex items-center gap-2 bg-white border-2 border-inps-blue text-inps-blue px-6 py-2.5 font-black uppercase text-xs hover:bg-inps-blue hover:text-white transition">
-                    <i class="fas fa-user-lock"></i> Entra nell'Area Riservata
+            <div>
+                <button x-show="!user" @click="showAuth = true" class="bg-white border-2 border-inps-blue text-inps-blue px-6 py-2.5 font-black uppercase text-xs hover:bg-inps-blue hover:text-white transition">
+                    <i class="fas fa-user-lock mr-2"></i> Area Riservata
+                </button>
+                <button x-show="user" x-cloak @click="cambiaVista('dashboard')" class="bg-inps-blue text-white px-6 py-2.5 font-black uppercase text-xs hover:bg-inps-dark transition shadow-lg">
+                    <i class="fas fa-folder-open mr-2"></i> Fascicolo Studente
                 </button>
             </div>
         </div>
@@ -88,160 +77,75 @@
 
     <section class="hero-blue-box">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="max-w-4xl mx-auto mb-10">
-                <h2 class="text-3xl font-bold mb-6 text-center">Cosa possiamo fare per te?</h2>
-                <div class="flex shadow-2xl">
-                    <input type="text" class="w-full p-4 text-inps-text text-lg rounded-l-sm focus:outline-none focus:ring-4 focus:ring-inps-accent" placeholder="Cerca corsi, dipartimenti, circolari, borse di studio...">
-                    <button class="bg-inps-dark px-10 rounded-r-sm hover:bg-gray-900 transition">
-                        <i class="fas fa-search text-xl"></i>
-                    </button>
-                </div>
-            </div>
-
-            <nav class="flex flex-wrap justify-center gap-x-8 gap-y-4 font-bold uppercase text-xs tracking-widest border-t border-white/20 pt-8">
-                <button @click="cambiaVista('home')" class="hover:text-inps-accent flex items-center gap-2" :class="vista === 'home' ? 'text-inps-accent' : ''"><i class="fas fa-home"></i> Home Page</button>
-                <button @click="cambiaVista('dipartimenti')" class="hover:text-inps-accent flex items-center gap-2" :class="vista === 'dipartimenti' ? 'text-inps-accent' : ''"><i class="fas fa-layer-group"></i> Offerta Formativa</button>
-                <button @click="cambiaVista('legale_istruzione')" class="hover:text-inps-accent flex items-center gap-2" :class="vista === 'legale_istruzione' ? 'text-inps-accent' : ''"><i class="fas fa-gavel"></i> Ordinamento EQF5</button>
-                <button @click="cambiaVista('assunzione_horizon')" class="hover:text-inps-accent flex items-center gap-2" :class="vista === 'assunzione_horizon' ? 'text-inps-accent' : ''"><i class="fas fa-user-plus"></i> Assunzioni Horizon</button>
-                <button @click="cambiaVista('software_proprietari')" class="hover:text-inps-accent flex items-center gap-2" :class="vista === 'software_proprietari' ? 'text-inps-accent' : ''"><i class="fas fa-microchip"></i> Applicativi VDI</button>
-                <button @click="cambiaVista('distribuzione_dati')" class="hover:text-inps-accent flex items-center gap-2" :class="vista === 'distribuzione_dati' ? 'text-inps-accent' : ''"><i class="fas fa-database"></i> Distribuzione Dati</button>
-                <button @click="cambiaVista('candidatura')" class="bg-inps-accent text-inps-dark px-4 py-1.5 rounded-sm hover:bg-white transition"><i class="fas fa-file-export"></i> Invia Domanda</button>
+            <nav class="flex flex-wrap justify-center gap-x-8 gap-y-4 font-bold uppercase text-xs tracking-widest pt-4">
+                <button @click="cambiaVista('home')" class="hover:text-inps-accent" :class="vista === 'home' ? 'text-inps-accent' : ''">Home</button>
+                <button @click="cambiaVista('legale_istruzione')" class="hover:text-inps-accent">Ordinamento EQF5</button>
+                <button @click="cambiaVista('assunzione_horizon')" class="hover:text-inps-accent">Assunzioni Horizon</button>
+                <button @click="cambiaVista('software_proprietari')" class="hover:text-inps-accent">Applicativi VDI</button>
+                <button @click="cambiaVista('distribuzione_dati')" class="hover:text-inps-accent">Distribuzione Dati</button>
+                <button @click="cambiaVista('candidatura')" class="bg-inps-accent text-inps-dark px-4 py-1.5 rounded-sm hover:bg-white transition">Invia Domanda</button>
             </nav>
         </div>
     </section>
 
     <main class="flex-grow">
+        <div x-show="vista === 'home'" x-cloak class="py-12 max-w-7xl mx-auto px-4">
+            <div class="flex items-center gap-4 mb-12 border-b-4 border-inps-blue pb-4">
+                <i class="fas fa-newspaper text-3xl text-inps-blue"></i>
+                <h2 class="text-4xl font-black text-inps-dark uppercase tracking-tighter">Bacheca dei Corsi Formativi</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <template x-for="art in articoliFormativi" :key="art.id">
+                    <article class="inps-card p-8 flex flex-col h-full">
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="bg-inps-gray text-inps-blue px-3 py-1 text-[10px] font-black border" x-text="'COD. ' + art.code"></span>
+                            <div class="w-12 h-12 bg-inps-light text-inps-blue rounded flex items-center justify-center text-xl shadow-inner"><i :class="'fas ' + art.icon"></i></div>
+                        </div>
+                        <h3 class="text-2xl font-black text-inps-dark mb-4 border-b border-gray-100 pb-4 uppercase" x-text="art.title"></h3>
+                        <p class="text-sm text-gray-600 text-justify mb-8 flex-grow leading-relaxed" x-text="art.content"></p>
+                        <button @click="iscriviCorso(art.code, art.title, art.icon)" class="btn-inps w-full shadow-lg">Procedi all'Iscrizione</button>
+                    </article>
+                </template>
+            </div>
+        </div>
 
-        <div x-show="vista === 'home'" x-cloak class="animate-fade-in py-12">
+        <div x-show="vista === 'dashboard' && user" x-cloak class="bg-inps-gray min-h-screen py-10">
             <div class="max-w-7xl mx-auto px-4">
                 
-                <div class="flex items-center gap-4 mb-12 border-b-4 border-inps-blue pb-4">
-                    <i class="fas fa-newspaper text-3xl text-inps-blue"></i>
-                    <h2 class="text-4xl font-black text-inps-dark uppercase tracking-tighter">Bacheca degli Atti e dei Corsi Formativi</h2>
-                </div>
-
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-                    <template x-for="art in articoliFormativi" :key="art.id">
-                        <article class="inps-card p-8 flex flex-col h-full">
-                            <div class="flex justify-between items-start mb-6">
-                                <span class="bg-inps-gray text-inps-blue px-3 py-1 text-[10px] font-black border border-inps-border" x-text="'COD. ' + art.code"></span>
-                                <div class="w-12 h-12 bg-inps-light text-inps-blue rounded flex items-center justify-center text-xl shadow-inner"><i :class="'fas ' + art.icon"></i></div>
-                            </div>
-                            <h3 class="text-2xl font-black text-inps-dark mb-4 border-b border-gray-100 pb-4" x-text="art.title"></h3>
-                            <p class="text-sm text-gray-600 text-justify mb-8 flex-grow leading-relaxed" x-text="art.content"></p>
-                            
-                            <div class="pt-6 border-t border-gray-100">
-                                <button @click="iscriviCorso(art.code, art.title, art.icon)" class="btn-inps w-full shadow-lg flex items-center justify-center gap-3">
-                                    <i class="fas fa-edit"></i> Procedi all'Iscrizione
-                                </button>
-                            </div>
-                        </article>
-                    </template>
-                </div>
-            </div>
-        </div>
-
-        <div x-show="vista === 'legale_istruzione'" x-cloak class="py-16 bg-white animate-fade-in legal-section">
-            <div class="max-w-4xl mx-auto px-4">
-                <div class="bg-inps-light p-5 border-l-8 border-inps-blue mb-10">
-                    <span class="font-bold text-inps-blue uppercase text-xs tracking-widest">Documentazione Ufficiale</span>
-                    <h1 class="text-4xl font-black text-inps-dark mt-2">Ordinamento Nazionale Istruzione ITS - EQF Level 5</h1>
-                </div>
-                <p>L’ordinamento didattico dell'Horizon Core Institute è strutturato in conformità con la Legge n. 99 del 15 luglio 2022, che disciplina il sistema terziario di istruzione tecnologica superiore (ITS Academy). Il percorso formativo biennale mira al conseguimento del Diploma di Tecnico Superiore, corrispondente al V livello del Quadro Europeo delle Qualifiche (EQF5). Tale qualifica attesta competenze tecniche di alto profilo, capacità di gestione di processi complessi e autonomia decisionale in contesti di innovazione tecnologica.</p>
-                
-                <h2>Accreditamento e Validità dei Titoli</h2>
-                <p>Tutti i moduli erogati sono certificati e monitorati dal Ministero dell'Istruzione e del Merito. La didattica laboratoriale è integrata nel sistema nazionale "Sistema ITS", garantendo che i crediti formativi acquisiti siano riconoscibili per il proseguimento degli studi universitari o per la partecipazione a concorsi pubblici. L'istituto opera sotto stretto monitoraggio dei parametri di performance (KPI) definiti da Horizon Global per assicurare che il divario tra istruzione e mondo del lavoro sia nullo.</p>
-                
-                <h2>Frequenza e Decadenza</h2>
-                <p>Ogni allievo gode del diritto allo studio e all'accesso gratuito alle piattaforme software proprietarie. È fatto obbligo al discente di frequentare non meno dell'80% del monte ore totale annuo, pena la decadenza dall'immatricolazione e la risoluzione dei contratti di apprendistato associati.</p>
-            </div>
-        </div>
-
-        <div x-show="vista === 'assunzione_horizon'" x-cloak class="py-16 bg-gray-50 animate-fade-in legal-section">
-            <div class="max-w-4xl mx-auto px-4">
-                <div class="bg-green-100 p-5 border-l-8 border-green-600 mb-10 font-bold text-green-800">
-                    <span class="uppercase text-xs">Area Recruiting</span>
-                    <h1 class="text-4xl font-black mt-2 text-green-900">Protocollo Assunzioni e Inquadramento CCNL</h1>
-                </div>
-                <p>L'ingresso in Horizon Global attraverso il Core Institute è regolato da un protocollo d'intesa sindacale unico. L'obiettivo dell'Ateneo è il collocamento del 100% dei propri iscritti meritevoli. La forma contrattuale d'elezione per i candidati maggiorenni è l'<strong>Apprendistato Professionalizzante</strong> (Art. 44 D.Lgs 81/2015), concepito come un rapporto di lavoro a tempo indeterminato finalizzato alla formazione.</p>
-                
-                <h2>Inquadramento e Retribuzione</h2>
-                <p>Dall'istante dell'immatricolazione, l'apprendista viene inquadrato nel Contratto Collettivo Nazionale di Lavoro (CCNL) dei Servizi Informativi ed ICT. La retribuzione è parametrata al livello di ingresso previsto e subisce scatti automatici al superamento dei checkpoint didattici semestrali. Horizon Global garantisce la copertura totale dei contributi previdenziali e l'accesso al piano welfare aziendale sin dal primo giorno.</p>
-                
-                <h2>Progressione di Carriera</h2>
-                <p>Al conseguimento del diploma EQF5, il rapporto di apprendistato si consolida automaticamente in un contratto a tempo indeterminato standard. I diplomati vengono assegnati ai team di Engineering, SOC o Cloud Operations in base alle attitudini mostrate durante il biennio.</p>
-            </div>
-        </div>
-
-        <div x-show="vista === 'software_proprietari'" x-cloak class="py-16 bg-white animate-fade-in legal-section">
-            <div class="max-w-4xl mx-auto px-4">
-                <div class="bg-inps-dark p-5 border-l-8 border-inps-accent mb-10 text-white font-bold">
-                    <span class="uppercase text-xs opacity-70">Specifiche Tecniche Asset</span>
-                    <h1 class="text-4xl font-black mt-2">Applicativi Gestionali e Infrastruttura VDI</h1>
-                </div>
-                <p>Horizon Core Institute mette a disposizione degli studenti l'intero stack tecnologico utilizzato nelle operazioni globali del gruppo. L'accesso avviene tramite l'ecosistema <strong>Horizon VDI (Virtual Desktop Infrastructure)</strong>, un ambiente cloud isolato e sicuro che permette di operare su software enterprise senza necessità di hardware dedicato ad alte prestazioni lato utente.</p>
-                
-                <h2>Horizon ERP e Piattaforme di Orchestrazione</h2>
-                <p>Durante il percorso formativo, gli allievi verranno addestrati all'uso dell'ERP proprietario per la gestione dei flussi amministrativi. I dipartimenti di ingegneria software avranno accesso esclusivo alle piattaforme di orchestrazione Horizon K8s, dove potranno testare il deployment di microservizi in ambienti di staging che replicano fedelmente i nodi di produzione.</p>
-                
-                <h2>Licenze e Diritti</h2>
-                <p>Tutte le licenze software fornite dall'Ateneo sono ad uso esclusivamente didattico ed operativo interno. Ogni riga di codice prodotta all'interno degli applicativi Horizon rimane proprietà intellettuale dell'Azienda, come previsto dall'Accordo di Non Divulgazione sottoscritto all'iscrizione.</p>
-            </div>
-        </div>
-
-        <div x-show="vista === 'distribuzione_dati'" x-cloak class="py-16 bg-gray-50 animate-fade-in legal-section">
-            <div class="max-w-4xl mx-auto px-4">
-                <div class="bg-red-50 p-5 border-l-8 border-red-600 mb-10 font-bold text-red-800">
-                    <span class="uppercase text-xs">Security Advisory</span>
-                    <h1 class="text-4xl font-black mt-2">Governance Distribuzione Dati e SIEM</h1>
-                </div>
-                <p>La distribuzione dei dati all'interno dell'infrastruttura Horizon Global segue i principi della "Least Privilege" e della "Segregation of Duties". Gli allievi dell'HCI operano all'interno di reti logiche segmentate che impediscono l'accesso non autorizzato ai dati reali dei clienti finali, garantendo la conformità assoluta ai protocolli di sicurezza ISO 27001.</p>
-                
-                <h2>Monitoraggio SIEM e Network Security</h2>
-                <p>Ogni byte in transito sui nodi accademici è monitorato dalla nostra piattaforma SIEM (Security Information and Event Management). Il sistema rileva automaticamente anomalie comportamentali o violazioni delle policy di accesso. Tali dati vengono utilizzati per i laboratori di Threat Intelligence del dipartimento di Cybersecurity.</p>
-            </div>
-        </div>
-
-        <div x-show="vista === 'dashboard' && user" x-cloak class="bg-inps-gray min-h-screen py-10 animate-fade-in">
-            <div class="max-w-7xl mx-auto px-4">
-                <div class="bg-white border border-inps-border p-10 shadow-xl mb-10 border-t-8 border-t-inps-blue flex justify-between items-end">
-                    <div>
-                        <h2 class="text-4xl font-black text-inps-dark uppercase tracking-tighter">Fascicolo Telematico Studente</h2>
-                        <p class="text-gray-500 font-bold uppercase text-xs tracking-widest mt-2">Accesso Autorizzato: <span x-text="user.email" class="text-inps-blue underline"></span></p>
+                <template x-if="messaggi && messaggi.length > 0">
+                    <div class="mb-8 bg-white border-l-8 border-yellow-500 shadow-md p-6">
+                        <h3 class="text-lg font-black text-inps-dark uppercase mb-4"><i class="fas fa-bell text-yellow-500 mr-2"></i> Comunicazioni dalla Segreteria</h3>
+                        <div class="space-y-2">
+                            <template x-for="(m, i) in messaggi" :key="i">
+                                <div class="p-3 bg-yellow-50 border border-yellow-100 rounded text-sm font-semibold" x-text="m"></div>
+                            </template>
+                        </div>
                     </div>
-                </div>
+                </template>
 
                 <div class="grid lg:grid-cols-3 gap-10">
-                    <div class="card-agid p-8 bg-inps-dark text-white">
-                        <h3 class="font-black text-sm mb-8 border-b border-white/20 pb-2 uppercase tracking-widest text-inps-accent"><i class="fas fa-file-signature mr-2"></i> Stato Pratiche Ammissione</h3>
-                        <template x-if="mieIstanze.length === 0"><div class="text-center py-6 text-blue-200 italic text-sm">Nessun'istanza in database.</div></template>
+                    <div class="p-8 bg-inps-dark text-white">
+                        <h3 class="font-black text-sm mb-8 border-b border-white/20 pb-2 uppercase text-inps-accent">Stato Istanze</h3>
                         <div class="space-y-4">
-                            <template x-for="ist in mieIstanze" :key="ist.data">
+                            <template x-for="ist in mieIstanze" :key="ist.id">
                                 <div class="bg-white/10 p-5 border border-white/10">
-                                    <div class="text-[9px] font-bold text-blue-300 uppercase mb-2" x-text="ist.data"></div>
-                                    <div class="font-black text-xs uppercase mb-3" x-text="ist.tipo"></div>
-                                    <div class="bg-inps-accent text-inps-dark px-3 py-1 font-black text-[9px] uppercase inline-block" x-text="ist.stato"></div>
+                                    <div class="text-[9px] font-bold text-blue-300 uppercase mb-1" x-text="ist.data"></div>
+                                    <div class="font-black text-xs uppercase mb-2" x-text="ist.tipo"></div>
+                                    <div class="bg-inps-accent text-inps-dark px-2 py-0.5 font-black text-[9px] uppercase inline-block" x-text="ist.stato"></div>
                                 </div>
                             </template>
                         </div>
                     </div>
-
-                    <div class="lg:col-span-2 card-agid p-10">
-                        <h3 class="text-3xl font-black text-inps-dark mb-8 border-b-4 border-inps-blue pb-4 uppercase tracking-tighter">Piani di Studio Attivati</h3>
-                        <template x-if="mieiCorsi.length === 0">
-                            <div class="text-center py-20 bg-gray-50 border border-dashed border-gray-400 rounded">
-                                <p class="font-black text-gray-400 uppercase tracking-widest text-sm">Nessuna immatricolazione Cloud rilevata.</p>
-                                <button @click="cambiaVista('home')" class="mt-4 btn-inps">Sfoglia i corsi</button>
-                            </div>
-                        </template>
+                    <div class="lg:col-span-2 bg-white p-10 border shadow-xl border-t-8 border-inps-blue">
+                        <h3 class="text-3xl font-black text-inps-dark mb-8 border-b-4 border-inps-blue pb-4 uppercase">Piani di Studio Attivi</h3>
                         <div class="grid gap-6">
                             <template x-for="corso in mieiCorsi" :key="corso.id">
-                                <div class="p-6 bg-gray-50 border border-gray-200 flex justify-between items-center hover:bg-inps-light transition shadow-sm border-l-8 border-l-inps-blue">
-                                    <div class="flex items-center gap-6">
-                                        <div class="w-14 h-14 bg-white text-inps-blue rounded shadow-sm border flex items-center justify-center text-2xl"><i :class="'fas ' + corso.icon"></i></div>
-                                        <div><h4 class="text-xl font-black text-inps-dark uppercase leading-none mb-1" x-text="corso.nome"></h4><span class="text-[10px] font-bold text-gray-500 uppercase" x-text="corso.id"></span></div>
+                                <div class="p-6 bg-gray-50 border-l-8 border-inps-blue flex justify-between items-center shadow-sm">
+                                    <div class="flex items-center gap-4">
+                                        <i :class="'fas ' + corso.icon + ' text-inps-blue text-2xl'"></i>
+                                        <span class="text-xl font-black uppercase" x-text="corso.nome"></span>
                                     </div>
-                                    <button class="btn-inps text-xs font-black shadow-lg"><i class="fas fa-desktop mr-2"></i> LABORATORIO VDI</button>
+                                    <button class="btn-inps text-xs">Accedi VDI</button>
                                 </div>
                             </template>
                         </div>
@@ -250,12 +154,52 @@
             </div>
         </div>
 
+        <div x-show="vista === 'candidatura'" x-cloak class="py-16 bg-white">
+            <div class="max-w-xl mx-auto px-4 bg-inps-gray p-10 border shadow-lg">
+                <h2 class="text-3xl font-black text-inps-dark mb-2 uppercase">Invia Domanda di Ammissione</h2>
+                <form @submit.prevent="inviaCandidatura($event)" class="space-y-6 mt-8">
+                    <div>
+                        <label class="block text-[10px] font-black uppercase mb-2">Seleziona Dipartimento</label>
+                        <select id="cand_dept" required class="input-inps font-bold">
+                            <template x-for="art in articoliFormativi" :key="art.id">
+                                <option :value="art.title" x-text="art.code + ' - ' + art.title"></option>
+                            </template>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-inps w-full shadow-xl">Sottoscrivi e Invia</button>
+                </form>
+            </div>
+        </div>
+
+        <div x-show="vista === 'legale_istruzione'" x-cloak class="py-16 legal-section max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl font-black text-inps-dark mb-10">Ordinamento Nazionale Istruzione ITS - EQF Level 5</h1>
+            <p>L’ordinamento didattico dell'Horizon Core Institute è strutturato in conformità con la Legge n. 99 del 15 luglio 2022, che disciplina il sistema terziario di istruzione tecnologica superiore (ITS Academy). Il percorso formativo biennale mira al conseguimento del Diploma di Tecnico Superiore, corrispondente al V livello del Quadro Europeo delle Qualifiche (EQF5)...</p>
+            <h2>Accreditamento e Validità dei Titoli</h2>
+            <p>Tutti i moduli erogati sono certificati e monitorati dal Ministero dell'Istruzione e del Merito. La didattica laboratoriale è integrata nel sistema nazionale "Sistema ITS", garantendo che i crediti formativi acquisiti siano riconoscibili per il proseguimento degli studi universitari o per la partecipazione a concorsi pubblici...</p>
+        </div>
+
+        <div x-show="vista === 'assunzione_horizon'" x-cloak class="py-16 legal-section max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl font-black text-green-700 mb-10">Protocollo Assunzioni e Inquadramento CCNL</h1>
+            <p>L'ingresso in Horizon Global attraverso il Core Institute è regolato da un protocollo d'intesa sindacale unico. La forma contrattuale d'elezione per i candidati maggiorenni è l'Apprendistato Professionalizzante (Art. 44 D.Lgs 81/2015)...</p>
+            <h2>Inquadramento e Retribuzione</h2>
+            <p>Dall'istante dell'immatricolazione, l'apprendista viene inquadrato nel Contratto Collettivo Nazionale di Lavoro (CCNL) dei Servizi Informativi ed ICT...</p>
+        </div>
+
+        <div x-show="vista === 'software_proprietari'" x-cloak class="py-16 legal-section max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl font-black text-inps-dark mb-10">Applicativi Gestionali e Infrastruttura VDI</h1>
+            <p>Horizon Core Institute mette a disposizione degli studenti l'intero stack tecnologico utilizzato nelle operazioni globali del gruppo. L'accesso avviene tramite l'ecosistema Horizon VDI (Virtual Desktop Infrastructure)...</p>
+        </div>
+
+        <div x-show="vista === 'distribuzione_dati'" x-cloak class="py-16 legal-section max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl font-black text-red-700 mb-10">Governance Distribuzione Dati e SIEM</h1>
+            <p>La distribuzione dei dati all'interno dell'infrastruttura Horizon Global segue i principi della "Least Privilege" e della "Segregation of Duties"...</p>
+        </div>
     </main>
 
-    <footer class="bg-inps-gray border-t border-inps-border pt-16">
+    <footer class="bg-inps-gray border-t border-inps-border pt-16 mt-auto">
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-12 mb-16 text-sm">
             <div>
-                <h4 class="font-black text-inps-dark mb-6 border-b-2 border-inps-blue pb-2 uppercase tracking-tighter">Horizon Core Institute</h4>
+                <h4 class="font-black text-inps-dark mb-6 border-b-2 border-inps-blue pb-2 uppercase">Horizon Core Institute</h4>
                 <ul class="space-y-3 font-bold text-gray-600 uppercase text-[10px]">
                     <li><a href="#" @click.prevent="cambiaVista('legale_istruzione')" class="hover:text-inps-blue">Ordinamento EQF 5</a></li>
                     <li><a href="#" @click.prevent="cambiaVista('assunzione_horizon')" class="hover:text-inps-blue">Inquadramento Contrattuale</a></li>
@@ -263,7 +207,7 @@
                 </ul>
             </div>
             <div>
-                <h4 class="font-black text-inps-dark mb-6 border-b-2 border-inps-blue pb-2 uppercase tracking-tighter">Servizi Cloud</h4>
+                <h4 class="font-black text-inps-dark mb-6 border-b-2 border-inps-blue pb-2 uppercase">Servizi Cloud</h4>
                 <ul class="space-y-3 font-bold text-gray-600 uppercase text-[10px]">
                     <li><a href="#" class="hover:text-inps-blue">Accesso Firebase Console</a></li>
                     <li><a href="#" @click.prevent="cambiaVista('distribuzione_dati')" class="hover:text-inps-blue">Governance dei Dati</a></li>
@@ -271,48 +215,39 @@
                 </ul>
             </div>
             <div>
-                <h4 class="font-black text-inps-dark mb-6 border-b-2 border-inps-blue pb-2 uppercase tracking-tighter">Sede e Contatti</h4>
-                <p class="font-bold text-gray-600 leading-relaxed text-xs">
-                    Campus San Gervasio Bresciano<br>Vicolo Ritorto, 5<br>25020 Brescia (BS)<br>Email: info@HCinstitute.it
-                </p>
+                <h4 class="font-black text-inps-dark mb-6 border-b-2 border-inps-blue pb-2 uppercase">Sede e Contatti</h4>
+                <p class="font-bold text-gray-600 leading-relaxed text-xs">Campus San Gervasio Bresciano<br>Vicolo Ritorto, 5<br>25020 Brescia (BS)<br>Email: info@HCinstitute.it</p>
             </div>
             <div>
-                <h4 class="font-black text-inps-dark mb-6 border-b-2 border-inps-blue pb-2 uppercase tracking-tighter">Infrastruttura</h4>
+                <h4 class="font-black text-inps-dark mb-6 border-b-2 border-inps-blue pb-2 uppercase">Infrastruttura</h4>
                 <div class="text-green-600 font-black text-xs animate-pulse tracking-widest"><i class="fas fa-server"></i> FIREBASE GLOBAL NODE: ONLINE</div>
-                <p class="text-[9px] text-gray-500 mt-4 uppercase font-bold tracking-widest">Sincronizzazione Real-Time Attiva<br>Crittografia AES-256-GCM</p>
+                <p class="text-[9px] text-gray-500 mt-4 uppercase font-bold tracking-widest">Sincronizzazione Real-Time Attiva</p>
             </div>
         </div>
-
         <div class="bg-black text-gray-400 py-8 text-[11px] font-bold uppercase tracking-[0.2em]">
-            <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
-                <p class="text-center md:text-left">© 2026 HORIZON CORE INSTITUTE - PART OF HORIZON GLOBAL GROUP. P.IVA 01234567890.</p>
+            <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+                <p>© 2026 HORIZON CORE INSTITUTE - PART OF HORIZON GLOBAL GROUP.</p>
                 <div class="flex gap-8">
-                    <a href="#" @click.prevent="vista = 'privacy_policy'" class="hover:text-white transition">Privacy GDPR</a>
-                    <a href="#" class="hover:text-white transition">AGID Compliance</a>
+                    <a href="#">Privacy GDPR</a>
+                    <a href="#">AGID Compliance</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <div x-show="showAuth" class="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/95 backdrop-blur-sm" x-cloak>
+    <div x-show="showAuth" class="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 backdrop-blur-sm" x-cloak>
         <div class="bg-white max-w-md w-full shadow-2xl relative border-t-8 border-inps-blue" @click.away="showAuth = false">
             <div class="p-10">
-                <button @click="showAuth = false" class="absolute top-4 right-4 text-gray-400 hover:text-black text-xl"><i class="fas fa-times"></i></button>
-                <div class="text-center mb-10">
-                    <div class="w-16 h-16 bg-inps-blue text-white font-black text-2xl flex items-center justify-center mx-auto mb-4 shadow-xl">HCI</div>
-                    <h2 class="text-2xl font-black text-inps-dark uppercase tracking-tighter">Accesso Servizi Telematici</h2>
-                </div>
+                <button @click="showAuth = false" class="absolute top-4 right-4 text-gray-400 hover:text-black text-xl">&times;</button>
+                <h2 class="text-2xl font-black text-inps-dark text-center uppercase mb-8">Accesso Portale</h2>
                 <form @submit.prevent="authMode === 'login' ? eseguiLogin() : eseguiRegistrazione()" class="space-y-4">
-                    <div class="flex border mb-6 text-xs font-black uppercase text-center bg-gray-100 p-1 border-inps-border">
-                        <div @click="authMode = 'login'" class="w-1/2 py-3 cursor-pointer transition" :class="authMode === 'login' ? 'bg-white text-inps-blue shadow-lg' : ''">Login Utente</div>
-                        <div @click="authMode = 'reg'" class="w-1/2 py-3 cursor-pointer transition border-l border-inps-border" :class="authMode === 'reg' ? 'bg-white text-inps-blue shadow-lg' : ''">Nuova Matricola</div>
+                    <div class="flex border mb-6 text-xs font-black uppercase text-center bg-gray-100 p-1">
+                        <div @click="authMode = 'login'" class="w-1/2 py-3 cursor-pointer" :class="authMode === 'login' ? 'bg-white text-inps-blue shadow-md' : ''">Login</div>
+                        <div @click="authMode = 'reg'" class="w-1/2 py-3 cursor-pointer" :class="authMode === 'reg' ? 'bg-white text-inps-blue shadow-md' : ''">Registrati</div>
                     </div>
-                    <input type="email" x-model="email" required class="input-inps" placeholder="Indirizzo Email @horizoncore.it">
-                    <input type="password" x-model="password" required class="input-inps" placeholder="Password Segreta">
-                    <button type="submit" class="w-full btn-inps py-5 shadow-xl mt-4">
-                        <span x-show="caricamentoAuth"><i class="fas fa-spinner fa-spin mr-2"></i></span>
-                        <span x-text="authMode === 'login' ? 'Entra nel Sistema' : 'Crea Fascicolo Elettronico'"></span>
-                    </button>
+                    <input type="email" x-model="email" required class="input-inps" placeholder="Email">
+                    <input type="password" x-model="password" required class="input-inps" placeholder="Password">
+                    <button type="submit" class="w-full btn-inps py-4 mt-4 shadow-xl">Procedi</button>
                 </form>
             </div>
         </div>
@@ -329,8 +264,7 @@
             projectId: "hcinstitute-ffd68",
             storageBucket: "hcinstitute-ffd68.firebasestorage.app",
             messagingSenderId: "801646710244",
-            appId: "1:801646710244:web:869288cc6f0078e88e8bf1",
-            measurementId: "G-YXWHDD50KC"
+            appId: "1:801646710244:web:869288cc6f0078e88e8bf1"
         };
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
@@ -339,91 +273,94 @@
         document.addEventListener('alpine:init', () => {
             Alpine.data('horizonApp', () => ({
                 vista: 'home', showAuth: false, authMode: 'login', user: null,
-                email: '', password: '', caricamentoAuth: false, mieiCorsi: [], mieIstanze: [], dipartimentiDatabase: [
-                    { id: 'D-01', nome: 'Sistemi Digitali', icon: 'fa-server' },
-                    { id: 'D-02', nome: 'Gestione Piattaforme', icon: 'fa-cloud' },
-                    { id: 'D-03', nome: 'Customer Operations', icon: 'fa-headset' },
-                    { id: 'D-04', nome: 'Amministrazione Digitale', icon: 'fa-file-invoice-dollar' },
-                    { id: 'D-05', nome: 'Marketing e Comunicazione', icon: 'fa-chart-line' },
-                    { id: 'D-06', nome: 'Produzione Musicale', icon: 'fa-sliders-h' },
-                    { id: 'D-07', nome: 'Ingegneria Software', icon: 'fa-code' },
-                    { id: 'D-08', nome: 'Infrastrutture IT', icon: 'fa-network-wired' },
-                    { id: 'D-09', nome: 'Cybersecurity SOC', icon: 'fa-shield-alt' }
-                ],
+                email: '', password: '', mieiCorsi: [], mieIstanze: [], messaggi: [], unsubscribes: [],
+                
+                // TUTTI I TUOI 18 ARTICOLI ORIGINALI (TESTI LUNGHI)
                 articoliFormativi: [
-                    { id: 1, code: 'D-01', icon: 'fa-server', color: 'inps-blue', title: 'Architetture Sistemi Digitali Enterprise', content: 'Il Dipartimento Sistemi Digitali (D-01) rappresenta il cuore pulsante delle operazioni sistemistiche di Horizon Global. Questo percorso formativo di alta specializzazione, della durata di 1200 ore complessive, è progettato per trasformare allievi appassionati in System Administrator L2/L3 in grado di gestire infrastrutture fisiche e logiche in contesti di missione critica. Il programma didattico approfondisce la configurazione avanzata di kernel Linux e ambienti Windows Server Enterprise, con un focus verticale sulle Storage Area Networks (SAN) e sulla manutenzione hardware di data center ad alta densità. Gli allievi impareranno a gestire il provisioning delle risorse fisiche, a implementare protocolli di ridondanza e a eseguire procedure di disaster recovery complesse. La didattica si svolge per il 75% in laboratori attrezzati dove gli studenti operano su rack reali, imparando a diagnosticare guasti hardware e a ottimizzare le performance dei carichi di lavoro. Il corso è propedeutico all\'inserimento nei team di manutenzione globale di Horizon.' },
-                    { id: 2, code: 'D-09', icon: 'fa-shield-virus', color: 'red-600', title: 'Cybersecurity SOC & Threat Intelligence', content: 'Nel Dipartimento Cybersecurity (D-09), gli allievi vengono formati come specialisti nella difesa proattiva delle reti aziendali. Il corso è strutturato come un addestramento tattico permanente all\'interno del Security Operations Center (SOC) didattico di Horizon. Attraverso l\'uso di piattaforme SIEM (Security Information and Event Management) proprietarie, gli studenti impareranno a rilevare, analizzare e mitigare minacce informatiche in tempo reale, dai ransomware alle tecniche avanzate di esfiltrazione dati (APT). Il percorso include moduli intensivi di Ethical Hacking e Red Teaming, dove si simulano attacchi reali per testare la resilienza delle infrastrutture. Particolare attenzione viene dedicata alla Digital Forensics, istruendo i candidati sulla corretta gestione della catena di custodia digitale e sull\'auditing di sicurezza ISO/IEC 27001. Al termine del biennio, i diplomati saranno pronti per essere inseriti nei reparti di cyber-defense di Horizon Global, operando per la protezione degli asset digitali.' },
-                    { id: 3, code: 'D-07', icon: 'fa-code', color: 'green-600', title: 'Ingegneria Software e Microservizi Cloud', content: 'Il Dipartimento Ingegneria Software (D-07) forma l\'élite dei programmatori backend destinati alla produzione degli applicativi gestionali di Horizon Global. Il curriculum accademico abbandona la programmazione puramente teorica per abbracciare lo sviluppo nativo di architetture a microservizi scalabili in linguaggio Java, C++ e Python. Gli allievi sono inseriti sin dal primo quadrimestre in pipeline di Continuous Integration e Continuous Deployment (CI/CD), utilizzando GitFlow e strumenti di automazione DevOps per il rilascio continuo del codice. Il corso approfondisce la progettazione di API RESTful, la gestione di database relazionali e NoSQL ad alte prestazioni e l\'implementazione di protocolli di sicurezza nel codice (Secure Coding). Grazie alla stretta collaborazione con i Senior Tech Lead dell\'azienda, gli studenti affrontano casi di studio reali, sviluppando moduli software che verranno effettivamente testati negli ambienti di staging aziendali.' },
-                    { id: 4, code: 'D-02', icon: 'fa-cloud', color: 'yellow-500', title: 'Cloud Infrastructure & K8s Orchestration', content: 'Dedicato alla gestione delle infrastrutture astratte, il Dipartimento Gestione Piattaforme (D-02) istruisce i futuri Cloud Engineer e Site Reliability Engineer (SRE). Il programma formativo è centrato sulle tecnologie Cloud-Native, con una trattazione esaustiva della containerizzazione tramite Docker e Podman e dell\'orchestrazione distribuita mediante Kubernetes. Gli allievi impareranno a scrivere codice per l\'automazione dell\'infrastruttura (Infrastructure as Code) utilizzando Terraform e Ansible, permettendo il deployment di interi ecosistemi server su Amazon Web Services (AWS) e Google Cloud in modalità totalmente automatizzata. Le sessioni di laboratorio prevedono la gestione di cluster multizona, l\'implementazione di strategie di auto-scaling e l\'ottimizzazione dei costi computazionali. La formazione prepara specialisti in grado di garantire che le applicazioni di Horizon Global siano sempre disponibili, scalabili e performanti.' },
-                    { id: 5, code: 'D-03', icon: 'fa-headset', color: 'purple-600', title: 'Customer Operations & Service Management', content: 'Il Dipartimento Customer Operations (D-03) si occupa della formazione del personale addetto al supporto tecnico di altissimo livello e al Customer Success tecnico. Il percorso è rigorosamente allineato agli standard internazionali del framework ITIL v4 per la gestione dei servizi IT. Gli allievi apprendono come gestire il ciclo di vita degli incidenti tecnici (Incident Management), come coordinare le escalation verso i dipartimenti di ingegneria e come utilizzare i software CRM (Customer Relationship Management) enterprise per monitorare gli accordi sui livelli di servizio (SLA). Oltre alle competenze tecniche su sistemi e reti, il corso dedica ampio spazio alla comunicazione tecnica B2B e al Crisis Management, preparando professionisti capaci di gestire situazioni di blocco operativo presso i clienti del gruppo con freddezza e precisione. L\'inserimento professionale avviene nei team di assistenza L2/L3 e di consulenza tecnica prevendita.' },
-                    { id: 6, code: 'D-04', icon: 'fa-file-invoice-dollar', color: 'gray-600', title: 'Amministrazione Digitale ed ERP SAP', content: 'Il Dipartimento Amministrazione Digitale (D-04) forma gli specialisti dei processi aziendali automatizzati. In un mondo dove la contabilità e le risorse umane sono totalmente digitalizzate, HCI prepara esperti nell\'uso e nella configurazione dei grandi sistemi ERP (Enterprise Resource Planning), con un focus verticale su SAP FI/CO. Gli studenti imparano a governare i flussi di dati finanziari, a gestire la fatturazione elettronica massiva e a configurare i moduli per la gestione del personale nel rispetto della compliance normativa internazionale. Il corso approfondisce le tematiche della Data Governance e della conservazione sostitutiva a norma di legge, istruendo gli allievi sulla corretta archiviazione dei documenti digitali e sul rispetto dei protocolli GDPR per il trattamento dei dati sensibili. I diplomati di questo dipartimento diventano i guardiani dell\'efficienza amministrativa aziendale.' },
-                    { id: 7, code: 'D-08', icon: 'fa-network-wired', color: 'blue-400', title: 'Infrastrutture IT e Network Engineering', content: 'Il Dipartimento Infrastrutture IT (D-08) è focalizzato sulla progettazione e sulla conduzione delle reti telematiche geografiche (WAN). Il piano di studi forma Network Engineers specializzati nella configurazione di apparati Cisco e Juniper di fascia core. Gli allievi trascorreranno centinaia di ore nel Network Operations Center (NOC) dell\'Istituto, monitorando il traffico dati in tempo reale e imparando a implementare protocolli di routing dinamico come BGP e OSPF per garantire la connettività globale delle sedi di Horizon. Il corso copre anche le tecnologie di Virtual Private Network (VPN), lo switching aziendale ad alte prestazioni e la sicurezza delle reti fisiche. La didattica operativa prevede simulazioni di guasti alle dorsali in fibra ottica e attacchi DDoS volumetrici, addestrando gli studenti a ristabilire le rotte dati critiche nel minor tempo possibile.' },
-                    { id: 8, code: 'D-05', icon: 'fa-chart-line', color: 'orange-500', title: 'Marketing Tech & Business Intelligence', content: 'Il Dipartimento Marketing e Comunicazione (D-05) adotta un approccio puramente ingegneristico alla vendita di servizi tecnologici. Non si formano grafici, ma analisti di dati capaci di guidare le strategie commerciali B2B di Horizon Global attraverso la Business Intelligence. Gli allievi studiano l\'analisi dei Big Data, il monitoraggio dei log degli utenti e la costruzione di dashboard analitiche per prevedere le tendenze del mercato Tech internazionale. Il programma include moduli di digital advertising automatizzato, SEO tecnico enterprise e copywriting corporate focalizzato sulla tecnologia. Gli studenti imparano a gestire la comunicazione di crisi e a curare la brand identity aziendale in contesti multinazionali. La formazione prepara specialisti del marketing basato sull\'evidenza del dato, capaci di interfacciarsi con i reparti di sviluppo software.' },
-                    { id: 9, code: 'D-06', icon: 'fa-sliders-h', color: 'pink-600', title: 'Ingegneria dell\'Audio e Produzione Media', content: 'L\'Horizon Core Institute, attraverso il Dipartimento Produzione Musicale e Media (D-06), esplora l\'ingegneria del suono applicata alle interfacce digitali e allo streaming aziendale. Il corso forma sound designer e ingegneri dell\'audio capaci di gestire complessi flussi multimediali su reti IP (AoIP - Audio over IP) utilizzando protocolli come Dante e Ravenna. Gli allievi lavorano su Digital Audio Workstations professionali all\'interno di studi di registrazione e control room acusticamente trattate, progettando i layer sonori degli applicativi Horizon per garantire un\'esperienza utente immersiva. Il programma approfondisce la fisica acustica, il trattamento degli ambienti e lo sviluppo di codec audio a bassissima latenza per le comunicazioni VoIP e il broadcasting corporate. Gli studenti collaborano con il dipartimento software per integrare motori audio performanti.' },
-                    { id: 10, code: 'D-10', icon: 'fa-database', color: 'blue-900', title: 'Data Management e Architettura DB', content: 'Gestione sicura e scalabile della risorsa più preziosa: il dato. Gli allievi vengono formati come Database Administrator (DBA) capaci di gestire istanze massive di SQL Server, PostgreSQL e NoSQL. Il corso copre la progettazione dello schema dati, l\'ottimizzazione delle query e la gestione dei cluster distribuite. La formazione è orientata a garantire l\'integrità assoluta dei record finanziari, amministrativi e tecnici del gruppo multinazionale Horizon Global. Gli studenti imparano a gestire migrazioni di database di produzione senza interruzione di servizio, operando su cloni delle basi dati aziendali. La formazione è orientata a garantire l\'integrità assoluta dei record finanziari del gruppo.' },
-                    { id: 11, code: 'D-11', icon: 'fa-robot', color: 'cyan-600', title: 'Automazione Processi e RPA Engineering', content: 'Eliminare i task ripetitivi attraverso la Robotic Process Automation (RPA). Il percorso istruisce allievi nell\'uso di software bot per emulare azioni umane su ERP e piattaforme web usando UiPath. Mappatura processi e sviluppo script Python per accelerare i cicli produttivi amministrativi, riducendo errori e costi operativi aziendali. Gli studenti imparano a mappare i processi aziendali, a identificare le inefficienze e a sviluppare script complessi che automatizzano l\'inserimento dati e la generazione di report massivi.' },
-                    { id: 12, code: 'D-12', icon: 'fa-microchip', color: 'teal-600', title: 'Industrial IoT Engineering', content: 'Convergenza hardware-software per Internet of Things. Progettazione sensori interfacciati con reti aziendali e gestione telemetria per server room (temperatura, assorbimento). Manutenzione fisica di apparati core e sviluppo soluzioni IoT per l’efficientamento energetico dei campus tecnologici Horizon. Il programma didattico copre i fondamenti dell\'elettronica digitale, la programmazione di microcontrollori e la gestione dei protocolli di comunicazione wireless a basso consumo (LoRaWAN, Zigbee). I diplomati saranno responsabili dell\'integrità fisica dell\'infrastruttura di Horizon Global e dello sviluppo di soluzioni IoT innovative.' },
-                    { id: 13, code: 'D-13', icon: 'fa-user-cog', color: 'indigo-600', title: 'Agile IT Project Mgt', content: 'Formazione leader operativi per coordinare team tecnici complessi tramite metodologie Scrum. Uso di Jira/Confluence per gestione budget e risk assessment IT. Il corso insegna a bilanciare risorse tra manutenzione ed innovazione, fungendo da ponte tra dirigenza e reparti ingegneristici globali. Gli allievi imparano a utilizzare strumenti di Project Management enterprise come Jira e Confluence, a definire budget di progetto, a gestire il risk assessment e a coordinare le comunicazioni tra gli stakeholder aziendali e i team di sviluppo.' },
-                    { id: 14, code: 'D-14', icon: 'fa-language', color: 'sky-600', title: 'Italiano Tecnico (Intl)', content: 'Catalizzatore per la mobilità Romania-Italia. Lessico tecnico IT applicato al contesto lavorativo e contrattuale italiano. Modulo obbligatorio per neo-assunti UE per redazione documentazione e supporto clienti. Fondamentale per l’integrazione operativa presso la sede di San Gervasio Bresciano (BS). Destinato prioritariamente ai candidati provenienti dalla Romania e da altri stati UE, il corso abbandona la didattica linguistica generica per focalizzarsi sul lessico tecnico e sulla terminologia contrattuale dell\'apprendistato italiano.' },
-                    { id: 15, code: 'D-15', icon: 'fa-brain', color: 'violet-600', title: 'Data Science AI Lab', content: 'Innovazione algoritmica applicata alle infrastrutture. Sviluppo reti neurali in TensorFlow per predictive maintenance e rilevamento intrusioni basato su anomalie. Gli allievi addestrano modelli su dataset reali anonimizzati di Horizon Global per ottimizzare automaticamente le performance dei data center. Il programma accademico copre i fondamenti del Machine Learning, lo sviluppo di reti neurali e l\'analisi statistica avanzata utilizzando il linguaggio R ed il framework TensorFlow.' },
-                    { id: 16, code: 'D-16', icon: 'fa-balance-scale', color: 'amber-600', title: 'Compliance & Cyber Law', content: 'Giurisprudenza digitale e normativa Privacy GDPR. Formazione esperti in legalità informatica per audit di conformità e gestione Data Breach. Redazione policy per asset IT e gestione licenze open-source, proteggendo l’espansione tecnologica di Horizon Global da rischi sanzionatori e legali europei. Il percorso approfondisce il Diritto Digitale, la normativa sulla Privacy (GDPR), le leggi contro il cyber-crimine e i regolamenti sulla certificazione dei processi IT.' },
-                    { id: 17, code: 'D-17', icon: 'fa-boxes', color: 'slate-700', title: 'Supply Chain IT Asset', content: 'Ingegnerizzazione catena fornitura hardware globale. Gestione ordini e configurazione pre-dispiegamento verso data center internazionali. Asset Management e smaltimento rifiuti elettronici (WEEE). Professionisti della logistica tecnica per ottimizzare costi di stoccaggio e tempi di ripristino server. Gli allievi imparano a gestire l\'Asset Management hardware su scala internazionale, coordinando gli ordini e la configurazione pre-dispiegamento.' },
-                    { id: 18, code: 'D-18', icon: 'fa-vial', color: 'emerald-600', title: 'R&D Emerging Technologies', content: 'Laboratorio ricerca d’élite su Quantum Computing e Blockchain per sicurezza dati. Progetti Proof of Concept (PoC) su nuove architetture server ecosostenibili. Collaborazione con centri universitari internazionali per testare le soluzioni di frontiera che Horizon lancerà sul mercato nel prossimo decennio. Destinato agli allievi con le performance accademiche più elevate, questo percorso non segue un syllabus fisso ma si adatta alle tecnologie emergenti.' }
+                    { id: 1, code: 'D-01', icon: 'fa-server', title: 'Architetture Sistemi Digitali Enterprise', content: 'Il Dipartimento Sistemi Digitali (D-01) rappresenta il cuore pulsante delle operazioni sistemistiche di Horizon Global. Questo percorso formativo di alta specializzazione, della durata di 1200 ore complessive, è progettato per trasformare allievi appassionati in System Administrator L2/L3 in grado di gestire infrastrutture fisiche e logiche in contesti di missione critica. Il programma didattico approfondisce la configurazione avanzata di kernel Linux e ambienti Windows Server Enterprise, con un focus verticale sulle Storage Area Networks (SAN) e sulla manutenzione hardware di data center ad alta densità. Gli allievi impareranno a gestire il provisioning delle risorse fisiche, a implementare protocolli di ridondanza e a eseguire procedure di disaster recovery complesse. La didattica si svolge per il 75% in laboratori attrezzati dove gli studenti operano su rack reali, imparando a diagnosticare guasti hardware e a ottimizzare le performance dei carichi di lavoro. Il corso è propedeutico all\'inserimento nei team di manutenzione globale di Horizon.' },
+                    { id: 2, code: 'D-09', icon: 'fa-shield-virus', title: 'Cybersecurity SOC & Threat Intelligence', content: 'Nel Dipartimento Cybersecurity (D-09), gli allievi vengono formati come specialisti nella difesa proattiva delle reti aziendali. Il corso è strutturato come un addestramento tattico permanente all\'interno del Security Operations Center (SOC) didattico di Horizon. Attraverso l\'uso di piattaforme SIEM (Security Information and Event Management) proprietarie, gli studenti impareranno a rilevare, analizzare e mitigare minacce informatiche in tempo reale, dai ransomware alle tecniche avanzate di esfiltrazione dati (APT). Il percorso include moduli intensivi di Ethical Hacking e Red Teaming, dove si simulano attacchi reali per testare la resilienza delle infrastrutture. Particolare attenzione viene dedicata alla Digital Forensics, istruendo i candidati sulla corretta gestione della catena di custodia digitale e sull\'auditing di sicurezza ISO/IEC 27001. Al termine del biennio, i diplomati saranno pronti per essere inseriti nei reparti di cyber-defense di Horizon Global, operando per la protezione degli asset digitali.' },
+                    { id: 3, code: 'D-07', icon: 'fa-code', title: 'Ingegneria Software e Microservizi Cloud', content: 'Il Dipartimento Ingegneria Software (D-07) forma l\'élite dei programmatori backend destinati alla produzione degli applicativi gestionali di Horizon Global. Il curriculum accademico abbandona la programmazione puramente teorica per abbracciare lo sviluppo nativo di architetture a microservizi scalabili in linguaggio Java, C++ e Python. Gli allievi sono inseriti sin dal primo quadrimestre in pipeline di Continuous Integration e Continuous Deployment (CI/CD), utilizzando GitFlow e strumenti di automazione DevOps per il rilascio continuo del codice. Il corso approfondisce la progettazione di API RESTful, la gestione di database relazionali e NoSQL ad alte prestazioni e l\'implementazione di protocolli di sicurezza nel codice (Secure Coding). Grazie alla stretta collaborazione con i Senior Tech Lead dell\'azienda, gli studenti affrontano casi di studio reali, sviluppando moduli software che verranno effettivamente testati negli ambienti di staging aziendali.' },
+                    { id: 4, code: 'D-02', icon: 'fa-cloud', title: 'Cloud Infrastructure & K8s Orchestration', content: 'Dedicato alla gestione delle infrastrutture astratte, il Dipartimento Gestione Piattaforme (D-02) istruisce i futuri Cloud Engineer e Site Reliability Engineer (SRE). Il programma formativo è centrato sulle tecnologie Cloud-Native, con una trattazione esaustiva della containerizzazione tramite Docker e Podman e dell\'orchestrazione distribuita mediante Kubernetes. Gli allievi impareranno a scrivere codice per l\'automazione dell\'infrastruttura (Infrastructure as Code) utilizzando Terraform e Ansible, permettendo il deployment di interi ecosistemi server su Amazon Web Services (AWS) e Google Cloud in modalità totalmente automatizzata. Le sessioni di laboratorio prevedono la gestione di cluster multizona, l\'implementazione di strategie di auto-scaling e l\'ottimizzazione dei costi computazionali. La formazione prepara specialisti in grado di garantire che le applicazioni di Horizon Global siano sempre disponibili, scalabili e performanti.' },
+                    { id: 5, code: 'D-03', icon: 'fa-headset', title: 'Customer Operations & Service Management', content: 'Il Dipartimento Customer Operations (D-03) si occupa della formazione del personale addetto al supporto tecnico di altissimo livello e al Customer Success tecnico. Il percorso è rigorosamente allineato agli standard internazionali del framework ITIL v4 per la gestione dei servizi IT. Gli allievi apprendono come gestire il ciclo di vita degli incidenti tecnici (Incident Management), come coordinare le escalation verso i dipartimenti di ingegneria e come utilizzare i software CRM (Customer Relationship Management) enterprise per monitorare gli accordi sui livelli di servizio (SLA). Oltre alle competenze tecniche su sistemi e reti, il corso dedica ampio spazio alla comunicazione tecnica B2B e al Crisis Management, preparando professionisti capaci di gestire situazioni di blocco operativo presso i clienti del gruppo con freddezza e precisione. L\'inserimento professionale avviene nei team di assistenza L2/L3 e di consulenza tecnica prevendita.' },
+                    { id: 6, code: 'D-04', icon: 'fa-file-invoice-dollar', title: 'Amministrazione Digitale ed ERP SAP', content: 'Il Dipartimento Amministrazione Digitale (D-04) forma gli specialisti dei processi aziendali automatizzati. In un mondo dove la contabilità e le risorse umane sono totalmente digitalizzate, HCI prepara esperti nell\'uso e nella configurazione dei grandi sistemi ERP (Enterprise Resource Planning), con un focus verticale su SAP FI/CO. Gli studenti imparano a governare i flussi di dati finanziari, a gestire la fatturazione elettronica massiva e a configurare i moduli per la gestione del personale nel rispetto della compliance normativa internazionale. Il corso approfondisce le tematiche della Data Governance e della conservazione sostitutiva a norma di legge, istruendo gli allievi sulla corretta archiviazione dei documenti digitali e sul rispetto dei protocolli GDPR per il trattamento dei dati sensibili. I diplomati di questo dipartimento diventano i guardiani dell\'efficienza amministrativa aziendale.' },
+                    { id: 7, code: 'D-08', icon: 'fa-network-wired', title: 'Infrastrutture IT e Network Engineering', content: 'Il Dipartimento Infrastrutture IT (D-08) è focalizzato sulla progettazione e sulla conduzione delle reti telematiche geografiche (WAN). Il piano di studi forma Network Engineers specializzati nella configurazione di apparati Cisco e Juniper di fascia core. Gli allievi trascorreranno centinaia di ore nel Network Operations Center (NOC) dell\'Istituto, monitorando il traffico dati in tempo reale e imparando a implementare protocolli di routing dinamico come BGP e OSPF per garantire la connettività globale delle sedi di Horizon. Il corso copre anche le tecnologie di Virtual Private Network (VPN), lo switching aziendale ad alte prestazioni e la sicurezza delle reti fisiche. La didattica operativa prevede simulazioni di guasti alle dorsali in fibra ottica e attacchi DDoS volumetrici, addestrando gli studenti a ristabilire le rotte dati critiche nel minor tempo possibile.' },
+                    { id: 8, code: 'D-05', icon: 'fa-chart-line', title: 'Marketing Tech & Business Intelligence', content: 'Il Dipartimento Marketing e Comunicazione (D-05) adotta un approccio puramente ingegneristico alla vendita di servizi tecnologici. Non si formano grafici, ma analisti di dati capaci di guidare le strategie commerciali B2B di Horizon Global attraverso la Business Intelligence. Gli allievi studiano l\'analisi dei Big Data, il monitoraggio dei log degli utenti e la costruzione di dashboard analitiche per prevedere le tendenze del mercato Tech internazionale. Il programma include moduli di digital advertising automatizzato, SEO tecnico enterprise e copywriting corporate focalizzato sulla tecnologia. Gli studenti imparano a gestire la comunicazione di crisi e a curare la brand identity aziendale in contesti multinazionali. La formazione prepara specialisti del marketing basato sull\'evidenza del dato, capaci di interfacciarsi con i reparti di sviluppo software.' },
+                    { id: 9, code: 'D-06', icon: 'fa-sliders-h', title: 'Ingegneria dell\'Audio e Produzione Media', content: 'L\'Horizon Core Institute, attraverso il Dipartimento Produzione Musicale e Media (D-06), esplora l\'ingegneria del suono applicata alle interfacce digitali e allo streaming aziendale. Il corso forma sound designer e ingegneri dell\'audio capaci di gestire complessi flussi multimediali su reti IP (AoIP - Audio over IP) utilizzando protocolli come Dante e Ravenna. Gli allievi lavorano su Digital Audio Workstations professionali all\'interno di studi di registrazione e control room acusticamente trattate, progettando i layer sonori degli applicativi Horizon per garantire un\'esperienza utente immersiva. Il programma approfondisce la fisica acustica, il trattamento degli ambienti e lo sviluppo di codec audio a bassissima latenza per le comunicazioni VoIP e il broadcasting corporate. Gli studenti collaborano con il dipartimento software per integrare motori audio performanti.' },
+                    { id: 10, code: 'D-10', icon: 'fa-database', title: 'Data Management e Architettura DB', content: 'Gestione sicura e scalabile della risorsa più preziosa: il dato. Gli allievi vengono formati come Database Administrator (DBA) capaci di gestire istanze massive di SQL Server, PostgreSQL e NoSQL. Il corso copre la progettazione dello schema dati, l\'ottimizzazione delle query e la gestione dei cluster distribuite. La formazione è orientata a garantire l\'integrità assoluta dei record finanziari, amministrativi e tecnici del gruppo multinazionale Horizon Global. Gli studenti imparano a gestire migrazioni di database di produzione senza interruzione di servizio, operando su cloni delle basi dati aziendali. La formazione è orientata a garantire l\'integrità assoluta dei record finanziari del gruppo.' },
+                    { id: 11, code: 'D-11', icon: 'fa-robot', title: 'Automazione Processi e RPA Engineering', content: 'Eliminare i task ripetitivi attraverso la Robotic Process Automation (RPA). Il percorso istruisce allievi nell\'uso di software bot per emulare azioni umane su ERP e piattaforme web usando UiPath. Mappatura processi e sviluppo script Python per accelerare i cicli produttivi amministrativi, riducendo errori e costi operativi aziendali. Gli studenti imparano a mappare i processi aziendali, a identificare le inefficienze e a sviluppare script complessi che automatizzano l\'inserimento dati e la generazione di report massivi.' },
+                    { id: 12, code: 'D-12', icon: 'fa-microchip', title: 'Industrial IoT Engineering', content: 'Convergenza hardware-software per Internet of Things. Progettazione sensori interfacciati con reti aziendali e gestione telemetria per server room (temperatura, assorbimento). Manutenzione fisica di apparati core e sviluppo soluzioni IoT per l’efficientamento energetico dei campus tecnologici Horizon. Il programma didattico copre i fondamenti dell\'elettronica digitale, la programmazione di microcontrollori e la gestione dei protocolli di comunicazione wireless a basso consumo (LoRaWAN, Zigbee). I diplomati saranno responsabili dell\'integrità fisica dell\'infrastruttura di Horizon Global e dello sviluppo di soluzioni IoT innovative.' },
+                    { id: 13, code: 'D-13', icon: 'fa-user-cog', title: 'Agile IT Project Mgt', content: 'Formazione leader operativi per coordinare team tecnici complessi tramite metodologie Scrum. Uso di Jira/Confluence per gestione budget e risk assessment IT. Il corso insegna a bilanciare risorse tra manutenzione ed innovazione, fungendo da ponte tra dirigenza e reparti ingegneristici globali. Gli allievi imparano a utilizzare strumenti di Project Management enterprise come Jira e Confluence, a definire budget di progetto, a gestire il risk assessment e a coordinare le comunicazioni tra gli stakeholder aziendali e i team di sviluppo.' },
+                    { id: 14, code: 'D-14', icon: 'fa-language', title: 'Italiano Tecnico (Intl)', content: 'Catalizzatore per la mobilità Romania-Italia. Lessico tecnico IT applicato al contesto lavorativo e contrattuale italiano. Modulo obbligatorio per neo-assunti UE per redazione documentazione e supporto clienti. Fondamentale per l’integrazione operativa presso la sede di San Gervasio Bresciano (BS). Destinato prioritariamente ai candidati provenienti dalla Romania e da altri stati UE, il corso abbandona la didattica linguistica generica per focalizzarsi sul lessico tecnico e sulla terminologia contrattuale dell\'apprendistato italiano.' },
+                    { id: 15, code: 'D-15', icon: 'fa-brain', title: 'Data Science AI Lab', content: 'Innovazione algoritmica applicata alle infrastrutture. Sviluppo reti neurali in TensorFlow per predictive maintenance e rilevamento intrusioni basato su anomalie. Gli allievi addestrano modelli su dataset reali anonimizzati di Horizon Global per ottimizzare automaticamente le performance dei data center. Il programma accademico copre i fondamenti del Machine Learning, lo sviluppo di reti neurali e l\'analisi statistica avanzata utilizzando il linguaggio R ed il framework TensorFlow.' },
+                    { id: 16, code: 'D-16', icon: 'fa-balance-scale', title: 'Compliance & Cyber Law', content: 'Giurisprudenza digitale e normativa Privacy GDPR. Formazione esperti in legalità informatica per audit di conformità e gestione Data Breach. Redazione policy per asset IT e gestione licenze open-source, proteggendo l’espansione tecnologica di Horizon Global da rischi sanzionatori e legali europei. Il percorso approfondisce il Diritto Digitale, la normativa sulla Privacy (GDPR), le leggi contro il cyber-crimine e i regolamenti sulla certificazione dei processi IT.' },
+                    { id: 17, code: 'D-17', icon: 'fa-boxes', title: 'Supply Chain IT Asset', content: 'Ingegnerizzazione catena fornitura hardware globale. Gestione ordini e configurazione pre-dispiegamento verso data center internazionali. Asset Management e smaltimento rifiuti elettronici (WEEE). Professionisti della logistica tecnica per ottimizzare costi di stoccaggio e tempi di ripristino server. Gli allievi imparano a gestire l\'Asset Management hardware su scala internazionale, coordinando gli ordini e la configurazione pre-dispiegamento.' },
+                    { id: 18, code: 'D-18', icon: 'fa-vial', title: 'R&D Emerging Technologies', content: 'Laboratorio ricerca d’élite su Quantum Computing e Blockchain per sicurezza dati. Progetti Proof of Concept (PoC) su nuove architetture server ecosostenibili. Collaborazione con centri universitari internazionali per testare le soluzioni di frontiera che Horizon lancerà sul mercato nel prossimo decennio. Destinato agli allievi con le performance accademiche più elevate, questo percorso non segue un syllabus fisso ma si adatta alle tecnologie emergenti.' }
                 ],
+
                 init() {
-                    auth.onAuthStateChanged(async (u) => {
+                    auth.onAuthStateChanged((u) => {
                         this.user = u;
-                        if (u) { await this.caricaDati(u.uid); }
-                        else { this.mieiCorsi = []; this.mieIstanze = []; }
+                        if (u) this.attivaRealTime(u);
+                        else this.pulisciDati();
                     });
                 },
-                cambiaVista(v) { this.vista = v; window.scrollTo({top: 0, behavior: 'smooth'}); },
-                async eseguiLogin() {
-                    this.caricamentoAuth = true;
-                    try { await auth.signInWithEmailAndPassword(this.email, this.password); this.showAuth = false; this.email = ''; this.password = ''; }
-                    catch(e) { alert("Credenziali non valide."); }
-                    finally { this.caricamentoAuth = false; }
+
+                attivaRealTime(u) {
+                    const uSub = db.collection("users").doc(u.uid).onSnapshot(doc => {
+                        if (doc.exists) {
+                            const d = doc.data();
+                            this.mieiCorsi = d.enrolledCourses || [];
+                            this.messaggi = d.messaggi || [];
+                        }
+                    });
+                    const iSub = db.collection("candidature").where("email", "==", u.email).onSnapshot(snap => {
+                        this.mieIstanze = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    });
+                    this.unsubscribes.push(uSub, iSub);
                 },
+
+                pulisciDati() {
+                    this.unsubscribes.forEach(fn => fn());
+                    this.mieiCorsi = []; this.mieIstanze = []; this.messaggi = [];
+                },
+
+                cambiaVista(v) { this.vista = v; window.scrollTo(0,0); },
+
+                async eseguiLogin() {
+                    try { await auth.signInWithEmailAndPassword(this.email, this.password); this.showAuth = false; }
+                    catch(e) { alert("Credenziali non valide."); }
+                },
+
                 async eseguiRegistrazione() {
-                    this.caricamentoAuth = true;
                     try {
                         const res = await auth.createUserWithEmailAndPassword(this.email, this.password);
-                        await db.collection("users").doc(res.user.uid).set({ email: this.email, role: 'studente', enrolledCourses: [], istanze: [] });
-                        this.showAuth = false; this.email = ''; this.password = '';
-                    } catch(e) { alert("Errore registrazione."); }
-                    finally { this.caricamentoAuth = false; }
+                        await db.collection("users").doc(res.user.uid).set({ email: this.email, enrolledCourses: [], messaggi: ["Benvenuto nel sistema HCI."] });
+                        this.showAuth = false;
+                    } catch(e) { alert("Errore durante la registrazione."); }
                 },
+
                 async eseguiLogout() { await auth.signOut(); this.vista = 'home'; },
-                async caricaDati(uid) {
-                    const snap = await db.collection("users").doc(uid).get();
-                    if (snap.exists) {
-                        const d = snap.data();
-                        this.mieiCorsi = d.enrolledCourses || [];
-                        this.mieIstanze = d.istanze || [];
-                    }
-                },
-                async iscriviCorso(id, nome, icon) {
-                    if (!this.user) { this.showAuth = true; return; }
-                    if (this.mieiCorsi.find(c => c.id === id)) { alert("Già iscritto."); return; }
-                    this.mieiCorsi.push({ id, nome, icon });
-                    await db.collection("users").doc(this.user.uid).set({ enrolledCourses: this.mieiCorsi }, { merge: true });
-                    alert("Iscrizione registrata nel Database.");
-                    this.vista = 'dashboard';
-                },
+
                 async inviaCandidatura(e) {
+                    if (!this.user) { this.showAuth = true; return; }
                     const data = {
                         tipo: "Ammissione: " + document.getElementById('cand_dept').value,
                         data: new Date().toLocaleString('it-IT'),
-                        stato: "In lavorazione"
+                        stato: "In lavorazione",
+                        email: this.user.email
                     };
-                    if (this.user) {
-                        this.mieIstanze.push(data);
-                        await db.collection("users").doc(this.user.uid).set({ istanze: this.mieIstanze }, { merge: true });
-                    }
-                    await db.collection("candidature").add({ ...data, email: this.user ? this.user.email : 'anonimo' });
-                    alert("Istanza protocollata. Monitora lo stato nella Dashboard.");
-                    e.target.reset();
-                    this.vista = this.user ? 'dashboard' : 'home';
+                    await db.collection("candidature").add(data);
+                    alert("Domanda inviata correttamente!");
+                    this.cambiaVista('dashboard');
+                },
+
+                async iscriviCorso(id, nome, icon) {
+                    if (!this.user) { this.showAuth = true; return; }
+                    if (this.mieiCorsi.find(c => c.id === id)) { alert("Sei già iscritto a questo piano di studio."); return; }
+                    const nuovi = [...this.mieiCorsi, { id, nome, icon }];
+                    await db.collection("users").doc(this.user.uid).update({ enrolledCourses: nuovi });
+                    alert("Immatricolazione avvenuta!");
+                    this.cambiaVista('dashboard');
                 }
             }));
         });
